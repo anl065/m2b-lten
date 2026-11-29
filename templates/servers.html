@@ -1,0 +1,116 @@
+{% extends "base.html" %}
+
+{% block title %}Metin2 Sunucu Takvimi - M2Bülten{% endblock %}
+
+{% block content %}
+<div class="section-header">
+  <div>
+    <h1 class="section-title">
+      <i class="fa-solid fa-calendar-days" style="color: #fbbf24;"></i> Metin2 Sunucu Takvimi
+    </h1>
+    <p style="color: var(--text-muted); font-size: 14px; margin-top: 4px;">Açılış tarihleri, sunucu tipleri, ödül havuzları, canlı geri sayımlar ve topluluk oylamaları.</p>
+  </div>
+  <a href="{{ url_for('submit_server') }}" class="btn-primary">
+    <i class="fa-solid fa-plus"></i> Sunucu Ekle
+  </a>
+</div>
+
+<!-- REAL-TIME SEARCH & TAB FILTER BAR -->
+<div class="search-filter-wrapper">
+  <div class="search-input-box">
+    <i class="fa-solid fa-magnifying-glass"></i>
+    <input type="text" id="serverSearchInput" value="{{ search_q or '' }}" placeholder="Sunucu adı, yapı tipi veya özellik ara..." autocomplete="off">
+  </div>
+
+  <div class="filter-tabs">
+    <a href="{{ url_for('servers_list') }}" class="filter-tab {% if active_filter == 'all' %}active{% endif %}">Tüm Sunucular</a>
+    <a href="{{ url_for('servers_list', type='this_week') }}" class="filter-tab {% if active_filter == 'this_week' %}active{% endif %}">🔥 Bu Hafta</a>
+    <a href="{{ url_for('servers_list', type='1-99') }}" class="filter-tab {% if active_filter == '1-99' %}active{% endif %}">1-99 Oldschool</a>
+    <a href="{{ url_for('servers_list', type='1-105') }}" class="filter-tab {% if active_filter == '1-105' %}active{% endif %}">1-105 Orta Emek</a>
+    <a href="{{ url_for('servers_list', type='55-120') }}" class="filter-tab {% if active_filter == '55-120' %}active{% endif %}">55-120 Farm</a>
+    <a href="{{ url_for('servers_list', type='wslik') }}" class="filter-tab {% if active_filter == 'wslik' %}active{% endif %}">Wslik</a>
+  </div>
+</div>
+
+<div class="servers-grid">
+  {% for server in servers %}
+  <div class="server-card filterable-server-card {% if server.is_featured %}featured{% endif %}"
+       data-name="{{ server.name }}"
+       data-type="{{ server.server_type }}"
+       data-tags="{{ server.tags or '' }}"
+       data-this-week="{{ server.is_this_week }}">
+    {% if server.is_featured %}
+    <div class="vip-ribbon">VIP SPONSOR</div>
+    {% endif %}
+
+    <div class="server-header-cover" style="background-image: url('{{ server.banner_url or "https://images.unsplash.com/photo-1542751371-adc38448a05e?w=800&h=400&fit=crop" }}');">
+      <div class="online-status-badge">
+        <span class="pulse-dot"></span> {{ server.online_players or '2.500+ Aktif' }}
+      </div>
+      <div class="server-logo-wrap">
+        <img src="{{ server.logo_url or '/static/images/default_server.png' }}" alt="{{ server.name }}" class="server-logo">
+      </div>
+    </div>
+
+    <div class="server-card-body">
+      <div class="server-title-row">
+        <h4 class="server-name">{{ server.name }}</h4>
+        <span class="server-badge {% if server.is_featured %}gold{% endif %}">{{ server.server_type }}</span>
+      </div>
+
+      {% if server.reward_pool %}
+      <div class="server-reward">
+        <i class="fa-solid fa-award"></i> {{ server.reward_pool }}
+      </div>
+      {% endif %}
+
+      {% if server.tags %}
+      <div class="server-tags-row">
+        {% for tag in server.tags.split(',') %}
+        <span class="tag-pill">{{ tag.strip() }}</span>
+        {% endfor %}
+      </div>
+      {% endif %}
+
+      <p class="server-desc">{{ server.description[:110] }}...</p>
+
+      <div class="countdown-box">
+        <div class="countdown-box-title">
+          <i class="fa-regular fa-clock"></i> Açılış: {{ server.opening_date }}
+        </div>
+        <div class="countdown-timer" data-countdown="{{ server.opening_date }}">
+          Hesaplanıyor...
+        </div>
+      </div>
+
+      <div class="server-hype-row">
+        <button type="button" class="btn-vote-hype" data-server-id="{{ server.id }}">
+          <i class="fa-regular fa-heart"></i> Hype Ver (<span class="vote-count">{{ server.votes_count or 150 }}</span>)
+        </button>
+        <div class="server-guilds-info">
+          <i class="fa-solid fa-shield"></i> {{ server.guild_count or 25 }}+ Lonca
+        </div>
+      </div>
+
+      <div class="server-card-footer">
+        <a href="{{ url_for('server_detail', id=server.id) }}" class="btn-outline btn">
+          <i class="fa-solid fa-circle-info"></i> Detaylar
+        </a>
+        {% if server.website_url %}
+        <a href="{{ server.website_url }}" target="_blank" rel="noopener noreferrer" class="btn-primary btn">
+          <i class="fa-solid fa-globe"></i> Web Sitesi
+        </a>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+  {% else %}
+  <div style="grid-column: 1 / -1; text-align: center; padding: 50px; background: var(--bg-card); border-radius: 12px; border: 1px solid var(--border-subtle);">
+    <i class="fa-solid fa-magnifying-glass" style="font-size: 36px; color: #fbbf24; margin-bottom: 15px;"></i>
+    <h3 style="color: #fff; font-family: var(--font-heading); margin-bottom: 8px;">Aramanıza Uygun Sunucu Bulunamadı</h3>
+    <p style="color: var(--text-muted); font-size: 14px;">Farklı bir arama terimi deneyebilir veya kendi sunucunuzu hemen ekleyebilirsiniz.</p>
+    <a href="{{ url_for('submit_server') }}" class="btn-primary" style="margin-top: 15px; display: inline-block;">Kendi Sunucunu Ekle</a>
+  </div>
+  {% endfor %}
+</div>
+{% endblock %}

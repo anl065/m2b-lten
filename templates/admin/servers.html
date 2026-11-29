@@ -1,0 +1,80 @@
+{% extends "admin/layout.html" %}
+
+{% block title %}Sunucu Yönetimi - M2Bülten Admin{% endblock %}
+
+{% block admin_content %}
+<div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 25px;">
+  <div>
+    <h1 style="font-family: var(--font-heading); font-size: 24px; color: #fff; margin: 0;">Sunucu Listesi & Yönetimi</h1>
+    <p style="color: var(--text-muted); font-size: 13px; margin: 4px 0 0 0;">Takvimde yer alan sunucuları düzenleyin, VIP/Haftanın Sunucusu yapın veya silin.</p>
+  </div>
+  <a href="{{ url_for('admin_servers_add') }}" class="btn-primary">
+    <i class="fa-solid fa-plus"></i> Yeni Sunucu Ekle
+  </a>
+</div>
+
+<div class="card-box">
+  <div class="data-table-container">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Logo</th>
+          <th>Sunucu Adı</th>
+          <th>Yapı / Tip</th>
+          <th>Açılış Tarihi</th>
+          <th>Ödül Havuzu</th>
+          <th>VIP</th>
+          <th>Bu Hafta</th>
+          <th>Durum</th>
+          <th style="text-align: right;">İşlemler</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for s in servers %}
+        <tr>
+          <td style="width: 50px;">
+            <img src="{{ s.logo_url or '/static/images/default_server.png' }}" style="width: 36px; height: 36px; border-radius: 6px; object-fit: cover;">
+          </td>
+          <td>
+            <strong>{{ s.name }}</strong>
+            {% if s.website_url %}
+            <br><a href="{{ s.website_url }}" target="_blank" style="color: #6b7280; font-size: 11px;">{{ s.website_url }}</a>
+            {% endif %}
+          </td>
+          <td><span class="server-badge gold">{{ s.server_type }}</span></td>
+          <td>{{ s.opening_date }}</td>
+          <td>{{ s.reward_pool or '-' }}</td>
+          <td>
+            {% if s.is_featured %}
+            <span style="color: #fbbf24; font-weight: 700;"><i class="fa-solid fa-crown"></i> VIP</span>
+            {% else %}
+            <span style="color: #6b7280;">-</span>
+            {% endif %}
+          </td>
+          <td>
+            {% if s.is_this_week %}
+            <span style="color: #10b981; font-weight: 700;"><i class="fa-solid fa-fire"></i> Evet</span>
+            {% else %}
+            <span style="color: #6b7280;">Hayır</span>
+            {% endif %}
+          </td>
+          <td>
+            <span style="color: #10b981; font-size: 12px; text-transform: uppercase;">{{ s.status }}</span>
+          </td>
+          <td style="text-align: right; white-space: nowrap;">
+            <a href="{{ url_for('admin_servers_edit', id=s.id) }}" class="btn-outline" style="padding: 4px 8px; font-size: 12px; margin-right: 5px;" title="Düzenle">
+              <i class="fa-solid fa-pen"></i>
+            </a>
+            <form method="POST" action="{{ url_for('admin_servers_delete', id=s.id) }}" style="display: inline;" onsubmit="return confirm('{{ s.name }} sunucusunu silmek istediğinize emin misiniz?');">
+              <button type="submit" class="btn-outline" style="padding: 4px 8px; font-size: 12px; color: #ef4444; border-color: rgba(239,68,68,0.3); cursor: pointer;" title="Sil">
+                <i class="fa-solid fa-trash"></i>
+              </button>
+            </form>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

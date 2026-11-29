@@ -1,0 +1,138 @@
+{% extends "admin/layout.html" %}
+
+{% block title %}{% if server %}Sunucu Düzenle: {{ server.name }}{% else %}Yeni Sunucu Ekle{% endif %} - M2Bülten Admin{% endblock %}
+
+{% block admin_content %}
+<div style="margin-bottom: 20px;">
+  <a href="{{ url_for('admin_servers') }}" style="color: var(--text-muted); font-size: 13px;">
+    &larr; Sunucu Listesine Dön
+  </a>
+</div>
+
+<div class="card-box" style="max-width: 900px;">
+  <h2 style="font-family: var(--font-heading); font-size: 20px; color: #fff; margin-bottom: 20px;">
+    {% if server %}<i class="fa-solid fa-pen-to-square" style="color: #fbbf24;"></i> Sunucu Düzenle: {{ server.name }}{% else %}<i class="fa-solid fa-plus-circle" style="color: #fbbf24;"></i> Yeni Sunucu Ekle{% endif %}
+  </h2>
+
+  <form method="POST" enctype="multipart/form-data">
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+      <div class="form-group">
+        <label class="form-label">Sunucu Adı *</label>
+        <input type="text" name="name" class="form-control" value="{{ server.name if server else '' }}" required placeholder="Örn: Ejder2 Global">
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Sunucu Yapısı / Tipi *</label>
+        <select name="server_type" class="form-select" required>
+          {% set cur = server.server_type if server else '1-99 Oldschool' %}
+          <option value="1-99 Oldschool" {% if cur == '1-99 Oldschool' %}selected{% endif %}>1-99 Oldschool Emek</option>
+          <option value="1-105 Orta Emek" {% if cur == '1-105 Orta Emek' %}selected{% endif %}>1-105 Orta Emek</option>
+          <option value="55-120 Farm" {% if cur == '55-120 Farm' %}selected{% endif %}>55-120 Farm & Zindan</option>
+          <option value="1-99 Hard Emek" {% if cur == '1-99 Hard Emek' %}selected{% endif %}>1-99 Hard Emek</option>
+          <option value="65-250 Bol Dönüşümlü" {% if cur == '65-250 Bol Dönüşümlü' %}selected{% endif %}>65-250 Bol Dönüşümlü</option>
+          <option value="98-99 Wslik" {% if cur == '98-99 Wslik' %}selected{% endif %}>98-99 Wslik</option>
+          <option value="104-105 Wslik" {% if cur == '104-105 Wslik' %}selected{% endif %}>104-105 Wslik</option>
+        </select>
+      </div>
+    </div>
+
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+      <div class="form-group">
+        <label class="form-label">Açılış Tarihi & Saati *</label>
+        <input type="text" name="opening_date" class="form-control" value="{{ server.opening_date if server else '' }}" required placeholder="2026-12-05 21:00">
+        <small style="color: var(--text-muted); font-size: 11px;">Format: YYYY-AA-GG SS:DD</small>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Ödül Havuzu Bilgisi</label>
+        <input type="text" name="reward_pool" class="form-control" value="{{ server.reward_pool if server else '' }}" placeholder="Örn: 500.000 TL Turnuva Ödüllü">
+      </div>
+    </div>
+
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+      <div class="form-group">
+        <label class="form-label">Özellik Etiketleri (Virgülle ayırın)</label>
+        <input type="text" name="tags" class="form-control" value="{{ server.tags if server else 'Simyasız, Kuşaksız, Offline Pazar' }}" placeholder="Simyasız, Kuşaksız, Offline Pazar, AI Koruma">
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Online Oyuncu / Durum Rozeti</label>
+        <input type="text" name="online_players" class="form-control" value="{{ server.online_players if server else '3.500+ Beklenen' }}" placeholder="Örn: 4.500+ Aktif veya 2.000+ Kayıt">
+      </div>
+    </div>
+
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+      <div class="form-group">
+        <label class="form-label">YouTube Fragman Video ID (Opsiyonel)</label>
+        <input type="text" name="video_trailer_url" class="form-control" value="{{ server.video_trailer_url if server else '' }}" placeholder="Örn: dQw4w9WgXcQ (Fragman butonu ekler)">
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Başlangıç Hype (Oy) Sayısı</label>
+        <input type="number" name="votes_count" class="form-control" value="{{ server.votes_count if server else 150 }}">
+      </div>
+    </div>
+
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+      <div class="form-group">
+        <label class="form-label">Web Sitesi Adresi (URL)</label>
+        <input type="url" name="website_url" class="form-control" value="{{ server.website_url if server else '' }}" placeholder="https://ejder2.com">
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Discord Davet Linki</label>
+        <input type="url" name="discord_url" class="form-control" value="{{ server.discord_url if server else '' }}" placeholder="https://discord.gg/ejder2">
+      </div>
+    </div>
+
+    <!-- Images / Logo -->
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+      <div class="form-group">
+        <label class="form-label">Sunucu Logosu</label>
+        {% if server and server.logo_url %}
+        <div style="margin-bottom: 8px;">
+          <img src="{{ server.logo_url }}" style="width: 48px; height: 48px; border-radius: 8px; border: 1px solid #fbbf24;">
+        </div>
+        {% endif %}
+        <input type="file" name="logo_file" class="form-control" accept="image/*">
+        <input type="text" name="logo_url" class="form-control" style="margin-top: 6px;" value="{{ server.logo_url if server else '' }}" placeholder="Veya logo resim URLsi girin">
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Sunucu Kapak / Tanıtım Görseli</label>
+        {% if server and server.banner_url %}
+        <div style="margin-bottom: 8px;">
+          <img src="{{ server.banner_url }}" style="height: 48px; border-radius: 6px; border: 1px solid var(--border-dark);">
+        </div>
+        {% endif %}
+        <input type="file" name="banner_file" class="form-control" accept="image/*">
+        <input type="text" name="banner_url" class="form-control" style="margin-top: 6px;" value="{{ server.banner_url if server else '' }}" placeholder="Veya kapak görseli URLsi">
+      </div>
+    </div>
+
+    <!-- Toggles -->
+    <div style="display: flex; gap: 30px; margin: 15px 0 20px 0; background: #08090d; padding: 15px; border-radius: 6px;">
+      <label class="form-check">
+        <input type="checkbox" name="is_this_week" value="1" {% if not server or server.is_this_week %}checked{% endif %}>
+        <span>🔥 Bu Hafta Açılacaklar Listesinde Göster</span>
+      </label>
+
+      <label class="form-check">
+        <input type="checkbox" name="is_featured" value="1" {% if server and server.is_featured %}checked{% endif %}>
+        <span>👑 VIP Sponsor Olarak Öne Çıkar</span>
+      </label>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Sunucu Açıklaması & Tanıtım Metni</label>
+      <textarea name="description" rows="6" class="form-control" placeholder="Sunucu detayları, dönüşümler, etkinlik takvimi...">{{ server.description if server else '' }}</textarea>
+    </div>
+
+    <div style="text-align: right; margin-top: 25px;">
+      <button type="submit" class="btn-primary" style="padding: 12px 28px;">
+        <i class="fa-solid fa-save"></i> {% if server %}Değişiklikleri Kaydet{% else %}Sunucuyu Ekle{% endif %}
+      </button>
+    </div>
+  </form>
+</div>
+{% endblock %}

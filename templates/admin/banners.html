@@ -1,0 +1,81 @@
+{% extends "admin/layout.html" %}
+
+{% block title %}Reklam & Afiş Yönetimi - M2Bülten Admin{% endblock %}
+
+{% block admin_content %}
+<div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 25px;">
+  <div>
+    <h1 style="font-family: var(--font-heading); font-size: 24px; color: #fff; margin: 0;">Reklam & Afiş Yönetimi</h1>
+    <p style="color: var(--text-muted); font-size: 13px; margin: 4px 0 0 0;">Sol-Sağ kule reklam afişlerini, tepe sponsor bannerlarını yükleyin ve yayınlayın.</p>
+  </div>
+  <a href="{{ url_for('admin_banners_add') }}" class="btn-primary">
+    <i class="fa-solid fa-plus"></i> Yeni Afiş Yükle / Ekle
+  </a>
+</div>
+
+<div class="card-box">
+  <div class="data-table-container">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Önizleme</th>
+          <th>Afiş Başlığı</th>
+          <th>Konum / Alan</th>
+          <th>Hedef Link</th>
+          <th>Tıklamalar</th>
+          <th>Durum</th>
+          <th style="text-align: right;">İşlemler</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for b in banners %}
+        <tr>
+          <td style="width: 80px;">
+            <a href="{{ b.image_url }}" target="_blank">
+              <img src="{{ b.image_url }}" style="max-width: 70px; max-height: 50px; border-radius: 4px; object-fit: cover; border: 1px solid var(--border-dark);">
+            </a>
+          </td>
+          <td><strong>{{ b.title or 'İsimsiz Afiş' }}</strong></td>
+          <td>
+            {% if b.position == 'left_skyscraper' %}
+            <span class="server-badge gold">SOL KULE (160x600)</span>
+            {% elif b.position == 'right_skyscraper' %}
+            <span class="server-badge gold">SAĞ KULE (160x600)</span>
+            {% elif b.position == 'header_top' %}
+            <span class="server-badge" style="background: rgba(220,38,38,0.2); color: #f87171;">TEPE VIP (970x120)</span>
+            {% else %}
+            <span class="server-badge">{{ b.position }}</span>
+            {% endif %}
+          </td>
+          <td>
+            <a href="{{ b.target_url }}" target="_blank" style="color: #60a5fa; font-size: 13px;">
+              {{ b.target_url[:35] }}{% if b.target_url|length > 35 %}...{% endif %} <i class="fa-solid fa-arrow-up-right-from-square" style="font-size: 10px;"></i>
+            </a>
+          </td>
+          <td>
+            <strong style="color: #fbbf24;">{{ b.clicks }}</strong> tıklama
+          </td>
+          <td>
+            {% if b.is_active %}
+            <span style="color: #10b981; font-weight: 700;"><i class="fa-solid fa-circle-check"></i> Yayında</span>
+            {% else %}
+            <span style="color: #6b7280;"><i class="fa-solid fa-circle-pause"></i> Pasif</span>
+            {% endif %}
+          </td>
+          <td style="text-align: right; white-space: nowrap;">
+            <a href="{{ url_for('admin_banners_edit', id=b.id) }}" class="btn-outline" style="padding: 4px 8px; font-size: 12px; margin-right: 5px;" title="Düzenle">
+              <i class="fa-solid fa-pen"></i>
+            </a>
+            <form method="POST" action="{{ url_for('admin_banners_delete', id=b.id) }}" style="display: inline;" onsubmit="return confirm('Bu afişi silmek istediğinize emin misiniz?');">
+              <button type="submit" class="btn-outline" style="padding: 4px 8px; font-size: 12px; color: #ef4444; border-color: rgba(239,68,68,0.3); cursor: pointer;" title="Sil">
+                <i class="fa-solid fa-trash"></i>
+              </button>
+            </form>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

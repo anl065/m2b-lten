@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+
+{% block title %}{{ item.title }} - M2Bülten{% endblock %}
+
+{% block content %}
+<div style="margin-bottom: 25px;">
+  <a href="{{ url_for('news_list') }}" style="color: var(--text-muted); font-size: 13px;">
+    <i class="fa-solid fa-arrow-left"></i> Tüm Haberlere Dön
+  </a>
+</div>
+
+<article class="card-box" style="max-width: 900px; margin: 0 auto 40px auto; padding: 35px;">
+  <div style="display: inline-block; background: rgba(220, 38, 38, 0.2); border: 1px solid rgba(220, 38, 38, 0.4); padding: 4px 12px; border-radius: 4px; font-size: 12px; color: #f87171; font-family: var(--font-sub); font-weight: 700; margin-bottom: 12px;">
+    {{ item.category }}
+  </div>
+
+  <h1 style="font-family: var(--font-heading); font-size: 28px; color: #fff; margin-bottom: 15px; line-height: 1.3;">
+    {{ item.title }}
+  </h1>
+
+  <div style="font-size: 13px; color: #9ca3af; margin-bottom: 25px; border-bottom: 1px solid var(--border-dark); padding-bottom: 15px;">
+    <i class="fa-regular fa-clock"></i> Yayınlanma: {{ item.created_at[:10] }} &bull; M2Bülten Editör Masası
+  </div>
+
+  {% if item.image_url %}
+  <div style="border-radius: 8px; overflow: hidden; margin-bottom: 25px; border: 1px solid var(--border-dark);">
+    <img src="{{ item.image_url }}" alt="{{ item.title }}" style="width: 100%; height: auto; display: block; max-height: 450px; object-fit: cover;">
+  </div>
+  {% endif %}
+
+  <div style="font-size: 16px; color: #e5e7eb; line-height: 1.8; white-space: pre-line;">
+    {{ item.content }}
+  </div>
+</article>
+{% endblock %}

@@ -1,0 +1,227 @@
+{% extends "admin/layout.html" %}
+
+{% block title %}Yönetim Gösterge Paneli - M2Bülten{% endblock %}
+
+{% block admin_content %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 25px; flex-wrap: wrap; gap: 15px;">
+  <div>
+    <h1 style="font-family: var(--font-heading); font-size: 26px; color: #fff; margin: 0;">Yönetim & Analitik Kontrol Paneli</h1>
+    <p style="color: var(--text-muted); font-size: 13px; margin: 4px 0 0 0;">M2Bülten sunucu, afiş performansı ve topluluk oyları kontrol merkezi.</p>
+  </div>
+  <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+    <a href="{{ url_for('admin_servers_add') }}" class="btn-primary" style="font-size: 13px;">
+      <i class="fa-solid fa-plus"></i> Sunucu Ekle
+    </a>
+    <a href="{{ url_for('admin_interviews_add') }}" class="btn-gold" style="font-size: 13px;">
+      <i class="fa-solid fa-video"></i> Röportaj Ekle
+    </a>
+    <a href="{{ url_for('admin_banners_add') }}" class="btn-outline" style="font-size: 13px; color: #fff;">
+      <i class="fa-solid fa-image"></i> Afiş Yükle
+    </a>
+  </div>
+</div>
+
+<!-- STAT METRICS CARDS -->
+<div class="stats-card-grid">
+  <div class="stat-metric-box">
+    <div class="stat-metric-icon" style="background: rgba(220, 38, 38, 0.2); color: #ef4444;">
+      <i class="fa-solid fa-server"></i>
+    </div>
+    <div>
+      <div style="font-size: 11px; color: #94a3b8; text-transform: uppercase; font-weight: 700;">Toplam Sunucu</div>
+      <div style="font-size: 26px; font-weight: 800; color: #fff; font-family: var(--font-sub);">{{ stats.total_servers }}</div>
+    </div>
+  </div>
+
+  <div class="stat-metric-box">
+    <div class="stat-metric-icon" style="background: rgba(245, 158, 11, 0.2); color: #fbbf24;">
+      <i class="fa-solid fa-fire"></i>
+    </div>
+    <div>
+      <div style="font-size: 11px; color: #94a3b8; text-transform: uppercase; font-weight: 700;">Bu Hafta Açılacak</div>
+      <div style="font-size: 26px; font-weight: 800; color: #fbbf24; font-family: var(--font-sub);">{{ stats.this_week_servers }}</div>
+    </div>
+  </div>
+
+  <div class="stat-metric-box">
+    <div class="stat-metric-icon" style="background: rgba(239, 68, 68, 0.2); color: #f87171;">
+      <i class="fa-solid fa-heart"></i>
+    </div>
+    <div>
+      <div style="font-size: 11px; color: #94a3b8; text-transform: uppercase; font-weight: 700;">Topluluk Oyu (Hype)</div>
+      <div style="font-size: 26px; font-weight: 800; color: #fff; font-family: var(--font-sub);">{{ stats.total_votes }}</div>
+    </div>
+  </div>
+
+  <div class="stat-metric-box">
+    <div class="stat-metric-icon" style="background: rgba(59, 130, 246, 0.2); color: #3b82f6;">
+      <i class="fa-solid fa-video"></i>
+    </div>
+    <div>
+      <div style="font-size: 11px; color: #94a3b8; text-transform: uppercase; font-weight: 700;">Video Röportaj</div>
+      <div style="font-size: 26px; font-weight: 800; color: #fff; font-family: var(--font-sub);">{{ stats.total_interviews }}</div>
+    </div>
+  </div>
+
+  <div class="stat-metric-box">
+    <div class="stat-metric-icon" style="background: rgba(16, 185, 129, 0.2); color: #10b981;">
+      <i class="fa-solid fa-arrow-pointer"></i>
+    </div>
+    <div>
+      <div style="font-size: 11px; color: #94a3b8; text-transform: uppercase; font-weight: 700;">Afiş Tıklamaları</div>
+      <div style="font-size: 26px; font-weight: 800; color: #10b981; font-family: var(--font-sub);">{{ stats.total_clicks }}</div>
+    </div>
+  </div>
+</div>
+
+<!-- ANALYTICS CHARTS GRID (CHART.JS) -->
+<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-bottom: 30px;">
+  <!-- Chart 1: Banner Click Performance -->
+  <div class="card-box" style="margin-bottom: 0;">
+    <h3 style="font-family: var(--font-heading); font-size: 16px; color: #fff; margin-bottom: 15px;">
+      <i class="fa-solid fa-chart-simple" style="color: #fbbf24;"></i> Reklam Afişleri Tıklama Performansı
+    </h3>
+    <div style="height: 240px; position: relative;">
+      <canvas id="bannerClicksChart"></canvas>
+    </div>
+  </div>
+
+  <!-- Chart 2: Server Type Breakdown -->
+  <div class="card-box" style="margin-bottom: 0;">
+    <h3 style="font-family: var(--font-heading); font-size: 16px; color: #fff; margin-bottom: 15px;">
+      <i class="fa-solid fa-chart-pie" style="color: #ef4444;"></i> Sunucu Yapıları Dağılımı
+    </h3>
+    <div style="height: 240px; position: relative; display: flex; align-items: center; justify-content: center;">
+      <canvas id="serverTypesChart"></canvas>
+    </div>
+  </div>
+</div>
+
+<!-- RECENT SERVERS TABLE -->
+<div class="card-box" style="margin-bottom: 30px;">
+  <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 15px;">
+    <h3 style="font-family: var(--font-heading); font-size: 17px; color: #fff; margin: 0;">
+      <i class="fa-solid fa-calendar-check" style="color: #fbbf24;"></i> Kayıtlı Sunucular & Hype Durumu
+    </h3>
+    <a href="{{ url_for('admin_servers') }}" style="color: #fbbf24; font-size: 13px;">Tümünü Yönet &rarr;</a>
+  </div>
+
+  <div class="data-table-container">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Logo</th>
+          <th>Sunucu Adı</th>
+          <th>Tipi</th>
+          <th>Açılış Tarihi</th>
+          <th>Ödül</th>
+          <th>Hype (Oy)</th>
+          <th>VIP</th>
+          <th style="text-align: right;">İşlemler</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for s in recent_servers %}
+        <tr>
+          <td style="width: 50px;">
+            <img src="{{ s.logo_url or '/static/images/default_server.png' }}" style="width: 34px; height: 34px; border-radius: 6px; object-fit: cover;">
+          </td>
+          <td><strong>{{ s.name }}</strong></td>
+          <td><span class="server-badge gold">{{ s.server_type }}</span></td>
+          <td>{{ s.opening_date }}</td>
+          <td>{{ s.reward_pool or '-' }}</td>
+          <td><span style="color: #f87171; font-weight: 700;">🔥 {{ s.votes_count or 100 }}</span></td>
+          <td>
+            {% if s.is_featured %}
+            <span style="color: #fbbf24; font-weight: 700;"><i class="fa-solid fa-crown"></i> VIP</span>
+            {% else %}
+            <span style="color: #64748b;">Standart</span>
+            {% endif %}
+          </td>
+          <td style="text-align: right;">
+            <a href="{{ url_for('admin_servers_edit', id=s.id) }}" style="color: #fbbf24; margin-right: 12px;" title="Düzenle"><i class="fa-solid fa-pen"></i></a>
+            <form method="POST" action="{{ url_for('admin_servers_delete', id=s.id) }}" style="display: inline;" onsubmit="return confirm('Bu sunucuyu silmek istediğinize emin misiniz?');">
+              <button type="submit" style="background: none; border: none; color: #ef4444; cursor: pointer;" title="Sil"><i class="fa-solid fa-trash"></i></button>
+            </form>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  // Chart 1: Banner Clicks Bar Chart
+  const bannerData = {{ chart_banners | safe }};
+  const ctxBanner = document.getElementById('bannerClicksChart').getContext('2d');
+  new Chart(ctxBanner, {
+    type: 'bar',
+    data: {
+      labels: bannerData.map(b => b.title),
+      datasets: [{
+        label: 'Tıklama Sayısı',
+        data: bannerData.map(b => b.clicks),
+        backgroundColor: 'rgba(217, 119, 6, 0.7)',
+        borderColor: '#fbbf24',
+        borderWidth: 1,
+        borderRadius: 6
+      }]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: {
+        legend: { display: false }
+      },
+      scales: {
+        y: {
+          beginAtZero: true,
+          grid: { color: 'rgba(255, 255, 255, 0.05)' },
+          ticks: { color: '#94a3b8' }
+        },
+        x: {
+          grid: { display: false },
+          ticks: { color: '#94a3b8', font: { size: 11 } }
+        }
+      }
+    }
+  });
+
+  // Chart 2: Server Types Doughnut Chart
+  const typeData = {{ chart_types | safe }};
+  const ctxType = document.getElementById('serverTypesChart').getContext('2d');
+  new Chart(ctxType, {
+    type: 'doughnut',
+    data: {
+      labels: Object.keys(typeData),
+      datasets: [{
+        data: Object.values(typeData),
+        backgroundColor: [
+          '#d97706',
+          '#dc2626',
+          '#3b82f6',
+          '#10b981',
+          '#8b5cf6'
+        ],
+        borderWidth: 2,
+        borderColor: '#0e111a'
+      }]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: {
+        legend: {
+          position: 'right',
+          labels: { color: '#cbd5e1', font: { size: 12 } }
+        }
+      }
+    }
+  });
+});
+</script>
+{% endblock %}

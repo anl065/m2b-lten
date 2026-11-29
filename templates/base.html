@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}{{ settings.site_title }}{% endblock %}</title>
+  <meta name="description" content="Türkiye'nin en güncel Metin2 haberleri, bu hafta açılacak sunucu takvimi, sunucu kurucuları ile özel röportajlar ve lonca turnuvaları.">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>⚔️</text></svg>">
+</head>
+<body>
+
+  <!-- BACKGROUND FLOATING FIRE EMBERS CANVAS (AAA EFFECT) -->
+  <canvas id="emberCanvas"></canvas>
+
+  <!-- TICKER / BREAKING ANNOUNCEMENTS -->
+  {% if settings.announcement %}
+  <div class="ticker-bar">
+    <div class="ticker-label">
+      <i class="fa-solid fa-bullhorn"></i> DUYURU
+    </div>
+    <div class="ticker-content">
+      <span class="ticker-text">{{ settings.announcement }}</span>
+    </div>
+  </div>
+  {% endif %}
+
+  <!-- MAIN NAVIGATION -->
+  <header class="main-navbar">
+    <div class="navbar-container">
+      <a href="{{ url_for('index') }}" class="brand-logo">
+        <div class="brand-icon">
+          <i class="fa-solid fa-dragon"></i>
+        </div>
+        <div class="brand-text">
+          <h1>M2<span>BÜLTEN</span></h1>
+          <p>Metin2 Haber & Sunucu Portalı</p>
+        </div>
+      </a>
+
+      <nav>
+        <ul class="nav-links">
+          <li><a href="{{ url_for('index') }}"><i class="fa-solid fa-house"></i> Anasayfa</a></li>
+          <li><a href="{{ url_for('servers_list') }}"><i class="fa-solid fa-calendar-days"></i> Sunucu Takvimi</a></li>
+          <li><a href="{{ url_for('interviews_list') }}"><i class="fa-solid fa-microphone-lines"></i> Röportajlar</a></li>
+          <li><a href="{{ url_for('news_list') }}"><i class="fa-solid fa-newspaper"></i> Haberler</a></li>
+          <li><a href="{{ url_for('advertising') }}"><i class="fa-solid fa-rectangle-ad"></i> Reklam Alanları</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="{{ url_for('submit_server') }}" class="btn-primary">
+          <i class="fa-solid fa-plus"></i> Sunucu Ekle
+        </a>
+        {% if session.get('logged_in') %}
+        <a href="{{ url_for('admin_dashboard') }}" class="btn-gold">
+          <i class="fa-solid fa-shield-halved"></i> Yönetim
+        </a>
+        {% else %}
+        <a href="{{ url_for('admin_login') }}" class="btn-outline" title="Yönetici Girişi">
+          <i class="fa-solid fa-lock"></i>
+        </a>
+        {% endif %}
+      </div>
+    </div>
+  </header>
+
+  <!-- SKYSCRAPER BANNERS (LEFT & RIGHT) -->
+  {% if banners.left_skyscraper %}
+  <aside class="side-banner left" aria-label="Sol Reklam Afişi">
+    <a href="{{ url_for('track_click', banner_id=banners.left_skyscraper.id) }}" target="_blank" rel="noopener noreferrer" class="banner-ad-box">
+      <span class="ad-badge">SPONSOR AFİŞ</span>
+      <img src="{{ banners.left_skyscraper.image_url }}" alt="{{ banners.left_skyscraper.title or 'Metin2 Reklam Afişi' }}">
+    </a>
+  </aside>
+  {% endif %}
+
+  {% if banners.right_skyscraper %}
+  <aside class="side-banner right" aria-label="Sağ Reklam Afişi">
+    <a href="{{ url_for('track_click', banner_id=banners.right_skyscraper.id) }}" target="_blank" rel="noopener noreferrer" class="banner-ad-box">
+      <span class="ad-badge">SPONSOR AFİŞ</span>
+      <img src="{{ banners.right_skyscraper.image_url }}" alt="{{ banners.right_skyscraper.title or 'Metin2 Reklam Afişi' }}">
+    </a>
+  </aside>
+  {% endif %}
+
+  <!-- SITE WRAPPER -->
+  <div class="site-wrapper">
+    <main class="main-content-container">
+
+      <!-- TOP HEADER BANNER (IF ACTIVE) -->
+      {% if banners.header_top %}
+      <div class="header-top-banner">
+        <a href="{{ url_for('track_click', banner_id=banners.header_top.id) }}" target="_blank" rel="noopener noreferrer">
+          <img src="{{ banners.header_top.image_url }}" alt="{{ banners.header_top.title or 'Öne Çıkan Metin2 Sponsoru' }}">
+        </a>
+      </div>
+      {% endif %}
+
+      <!-- MOBILE / TABLET SPONSOR STRIP -->
+      <div class="mobile-sponsor-strip">
+        {% if banners.left_skyscraper %}
+        <a href="{{ url_for('track_click', banner_id=banners.left_skyscraper.id) }}" target="_blank" class="mobile-sponsor-card">
+          <span class="ad-badge">SPONSOR AFİŞ</span>
+          <img src="{{ banners.left_skyscraper.image_url }}" alt="{{ banners.left_skyscraper.title }}">
+        </a>
+        {% endif %}
+        {% if banners.right_skyscraper %}
+        <a href="{{ url_for('track_click', banner_id=banners.right_skyscraper.id) }}" target="_blank" class="mobile-sponsor-card">
+          <span class="ad-badge">SPONSOR AFİŞ</span>
+          <img src="{{ banners.right_skyscraper.image_url }}" alt="{{ banners.right_skyscraper.title }}">
+        </a>
+        {% endif %}
+      </div>
+
+      <!-- FLASH MESSAGES -->
+      {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+          {% for category, message in messages %}
+            <div class="alert alert-{{ category }}">
+              <i class="fa-solid fa-circle-info"></i> {{ message }}
+            </div>
+          {% endfor %}
+        {% endif %}
+      {% endwith %}
+
+      <!-- PAGE CONTENT -->
+      {% block content %}{% endblock %}
+
+    </main>
+  </div>
+
+  <!-- THEATER VIDEO MODAL -->
+  <div id="videoTheaterModal" class="theater-modal">
+    <div class="theater-modal-content">
+      <div class="theater-modal-header">
+        <h3 id="theaterModalTitle"><i class="fa-solid fa-film" style="color: #fbbf24;"></i> Video Oynatıcı</h3>
+        <button id="theaterModalClose" class="theater-modal-close">&times;</button>
+      </div>
+      <div class="theater-video-wrap">
+        <iframe id="theaterModalIframe" src="" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="footer-container">
+      <div class="footer-col">
+        <div class="brand-logo" style="margin-bottom: 12px;">
+          <div class="brand-icon" style="width: 34px; height: 34px; font-size: 16px;">
+            <i class="fa-solid fa-dragon"></i>
+          </div>
+          <div class="brand-text">
+            <h1 style="font-size: 19px;">M2<span>BÜLTEN</span></h1>
+          </div>
+        </div>
+        <p>M2Bülten, Metin2 topluluğu için tarafsız sunucu takvimleri, özel geliştirici röportajları, turnuva analizleri ve güncel oyun haberleri sunan bağımsız bir platformdur.</p>
+        <div style="display: flex; gap: 10px; margin-top: 10px;">
+          <a href="{{ settings.discord_link }}" target="_blank" class="btn-outline" style="padding: 6px 14px;"><i class="fa-brands fa-discord"></i> Discord</a>
+          <a href="mailto:{{ settings.contact_email }}" class="btn-outline" style="padding: 6px 14px;"><i class="fa-solid fa-envelope"></i> İletişim</a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4>Hızlı Menü</h4>
+        <ul class="footer-links">
+          <li><a href="{{ url_for('index') }}">Anasayfa</a></li>
+          <li><a href="{{ url_for('servers_list', type='this_week') }}">Bu Hafta Açılacaklar</a></li>
+          <li><a href="{{ url_for('interviews_list') }}">Geliştirici Röportajları</a></li>
+          <li><a href="{{ url_for('news_list') }}">Metin2 Haberleri</a></li>
+          <li><a href="{{ url_for('submit_server') }}">Sunucu Başvurusu</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Sunucu Tipleri</h4>
+        <ul class="footer-links">
+          <li><a href="{{ url_for('servers_list', type='1-99') }}">1-99 Oldschool Emek</a></li>
+          <li><a href="{{ url_for('servers_list', type='1-105') }}">1-105 Orta Emek</a></li>
+          <li><a href="{{ url_for('servers_list', type='55-120') }}">55-120 Farm & Zindan</a></li>
+          <li><a href="{{ url_for('servers_list', type='wslik') }}">98-99 / 104-105 Wslik</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Reklam & Sponsorluk</h4>
+        <p>Sağ-Sol kule bannerları, tepe afişi ve röportaj video sponsorlukları için hemen iletişime geçebilirsiniz.</p>
+        <p><i class="fa-solid fa-envelope" style="color: #fbbf24;"></i> {{ settings.contact_email }}</p>
+        <a href="{{ url_for('advertising') }}" class="btn-gold" style="font-size: 13px; padding: 7px 14px;">Afiş Fiyatları & Bilgi</a>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div>&copy; {{ current_year }} M2Bülten.net - Tüm hakları saklıdır. Metin2 bir Webzen tescilli markasıdır.</div>
+      <div>
+        <a href="{{ url_for('admin_login') }}" style="color: #64748b; font-size: 12px;"><i class="fa-solid fa-shield"></i> Yönetici Paneli</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

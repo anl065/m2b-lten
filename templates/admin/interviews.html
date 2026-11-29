@@ -1,0 +1,68 @@
+{% extends "admin/layout.html" %}
+
+{% block title %}Röportaj & Video Yönetimi - M2Bülten Admin{% endblock %}
+
+{% block admin_content %}
+<div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 25px;">
+  <div>
+    <h1 style="font-family: var(--font-heading); font-size: 24px; color: #fff; margin: 0;">Röportaj & Video Yönetimi</h1>
+    <p style="color: var(--text-muted); font-size: 13px; margin: 4px 0 0 0;">Sunucu sahipleri, yayıncılar ve lonca liderleri ile yapılan video ve yazılı röportajları yönetin.</p>
+  </div>
+  <a href="{{ url_for('admin_interviews_add') }}" class="btn-primary">
+    <i class="fa-solid fa-plus"></i> Yeni Röportaj / Video Ekle
+  </a>
+</div>
+
+<div class="card-box">
+  <div class="data-table-container">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Kapak</th>
+          <th>Başlık</th>
+          <th>Konuk</th>
+          <th>Sunucu / Proje</th>
+          <th>Video Tipi</th>
+          <th>İzlenme</th>
+          <th style="text-align: right;">İşlemler</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for intv in interviews %}
+        <tr>
+          <td style="width: 70px;">
+            <img src="{{ intv.cover_image or '/static/images/default_server.png' }}" style="width: 60px; height: 38px; border-radius: 4px; object-fit: cover;">
+          </td>
+          <td>
+            <strong>{{ intv.title }}</strong>
+          </td>
+          <td>{{ intv.guest_name }} <br><small style="color: #9ca3af;">{{ intv.guest_title }}</small></td>
+          <td><span class="server-badge gold">{{ intv.server_name }}</span></td>
+          <td>
+            {% if intv.video_type == 'youtube' %}
+            <span style="color: #ef4444;"><i class="fa-brands fa-youtube"></i> YouTube</span>
+            {% else %}
+            <span style="color: #3b82f6;"><i class="fa-solid fa-file-video"></i> Yüklenen Dosya</span>
+            {% endif %}
+          </td>
+          <td><i class="fa-regular fa-eye"></i> {{ intv.views }}</td>
+          <td style="text-align: right; white-space: nowrap;">
+            <a href="{{ url_for('interview_detail', id=intv.id) }}" target="_blank" class="btn-outline" style="padding: 4px 8px; font-size: 12px; margin-right: 5px;" title="Görüntüle">
+              <i class="fa-solid fa-eye"></i>
+            </a>
+            <a href="{{ url_for('admin_interviews_edit', id=intv.id) }}" class="btn-outline" style="padding: 4px 8px; font-size: 12px; margin-right: 5px;" title="Düzenle">
+              <i class="fa-solid fa-pen"></i>
+            </a>
+            <form method="POST" action="{{ url_for('admin_interviews_delete', id=intv.id) }}" style="display: inline;" onsubmit="return confirm('Bu röportajı silmek istediğinize emin misiniz?');">
+              <button type="submit" class="btn-outline" style="padding: 4px 8px; font-size: 12px; color: #ef4444; border-color: rgba(239,68,68,0.3); cursor: pointer;" title="Sil">
+                <i class="fa-solid fa-trash"></i>
+              </button>
+            </form>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

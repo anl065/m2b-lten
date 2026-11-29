@@ -1,0 +1,78 @@
+{% extends "admin/layout.html" %}
+
+{% block title %}{% if news %}Haber Düzenle{% else %}Yeni Haber Ekle{% endif %} - M2Bülten Admin{% endblock %}
+
+{% block admin_content %}
+<div style="margin-bottom: 20px;">
+  <a href="{{ url_for('admin_news') }}" style="color: var(--text-muted); font-size: 13px;">
+    &larr; Haber Listesine Dön
+  </a>
+</div>
+
+<div class="card-box" style="max-width: 850px;">
+  <h2 style="font-family: var(--font-heading); font-size: 20px; color: #fff; margin-bottom: 20px;">
+    {% if news %}<i class="fa-solid fa-pen-to-square" style="color: #fbbf24;"></i> Haberi Düzenle{% else %}<i class="fa-solid fa-newspaper" style="color: #fbbf24;"></i> Yeni Haber Ekle{% endif %}
+  </h2>
+
+  <form method="POST" enctype="multipart/form-data">
+    <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 20px;">
+      <div class="form-group">
+        <label class="form-label">Haber Başlığı *</label>
+        <input type="text" name="title" class="form-control" value="{{ news.title if news else '' }}" required placeholder="Örn: Aralık 2026 Metin2 Sunucu Takvimi Açıklandı">
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Kategori *</label>
+        {% set cat = news.category if news else 'Sunucu Haberleri' %}
+        <select name="category" class="form-select" required>
+          <option value="Sunucu Haberleri" {% if cat == 'Sunucu Haberleri' %}selected{% endif %}>Sunucu Haberleri</option>
+          <option value="Turnuvalar" {% if cat == 'Turnuvalar' %}selected{% endif %}>Turnuvalar</option>
+          <option value="Güncellemeler" {% if cat == 'Güncellemeler' %}selected{% endif %}>Güncellemeler</option>
+          <option value="Pazar Analizi" {% if cat == 'Pazar Analizi' %}selected{% endif %}>Pazar Analizi</option>
+          <option value="Rehber" {% if cat == 'Rehber' %}selected{% endif %}>Rehber & Bilgi</option>
+        </select>
+      </div>
+    </div>
+
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+      <div class="form-group">
+        <label class="form-label">Haber Görseli Yükle</label>
+        {% if news and news.image_url %}
+        <div style="margin-bottom: 8px;">
+          <img src="{{ news.image_url }}" style="height: 50px; border-radius: 4px; border: 1px solid var(--border-dark);">
+        </div>
+        {% endif %}
+        <input type="file" name="image_file" class="form-control" accept="image/*">
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Veya Görsel URL'si</label>
+        <input type="text" name="image_url" class="form-control" value="{{ news.image_url if news else '' }}" placeholder="https://...">
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Kısa Özet *</label>
+      <textarea name="summary" rows="3" class="form-control" required placeholder="Haberin anasayfada çıkacak kısa spot metni...">{{ news.summary if news else '' }}</textarea>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Haber Tam İçeriği *</label>
+      <textarea name="content" rows="10" class="form-control" required placeholder="Haberin detaylı içeriğini yazın...">{{ news.content if news else '' }}</textarea>
+    </div>
+
+    <div style="margin: 15px 0;">
+      <label class="form-check">
+        <input type="checkbox" name="is_published" value="1" {% if not news or news.is_published %}checked{% endif %}>
+        <span>✅ Haberi Hemen Yayınla</span>
+      </label>
+    </div>
+
+    <div style="text-align: right; margin-top: 25px;">
+      <button type="submit" class="btn-primary" style="padding: 12px 28px;">
+        <i class="fa-solid fa-save"></i> {% if news %}Değişiklikleri Kaydet{% else %}Haberi Yayınla{% endif %}
+      </button>
+    </div>
+  </form>
+</div>
+{% endblock %}

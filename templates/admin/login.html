@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Yönetici Girişi - M2Bülten</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <style>
+    body {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      background: #08090d;
+    }
+    .login-box {
+      width: 100%;
+      max-width: 420px;
+      padding: 35px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-dark);
+      border-radius: 12px;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.8), 0 0 20px rgba(220, 38, 38, 0.15);
+    }
+  </style>
+</head>
+<body>
+
+<div class="login-box">
+  <div style="text-align: center; margin-bottom: 25px;">
+    <div class="brand-icon" style="width: 50px; height: 50px; font-size: 24px; margin: 0 auto 12px auto;">
+      <i class="fa-solid fa-dragon"></i>
+    </div>
+    <h2 style="font-family: var(--font-heading); color: #fff; font-size: 22px; margin: 0;">M2<span>BÜLTEN</span></h2>
+    <p style="color: var(--text-muted); font-size: 13px; margin-top: 4px;">Yönetim Paneli Girişi</p>
+  </div>
+
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+      {% for category, message in messages %}
+        <div class="alert alert-{{ category }}" style="font-size: 13px; padding: 10px 14px;">
+          {{ message }}
+        </div>
+      {% endfor %}
+    {% endif %}
+  {% endwith %}
+
+  <form method="POST" action="{{ url_for('admin_login') }}">
+    <div class="form-group">
+      <label class="form-label"><i class="fa-solid fa-user"></i> Kullanıcı Adı</label>
+      <input type="text" name="username" class="form-control" placeholder="Kullanıcı adınız (Varsayılan: admin)" required autofocus>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label"><i class="fa-solid fa-lock"></i> Şifre</label>
+      <input type="password" name="password" class="form-control" placeholder="Şifreniz (Varsayılan: admin123)" required>
+    </div>
+
+    <div style="margin-top: 25px;">
+      <button type="submit" class="btn-primary" style="width: 100%; justify-content: center; padding: 12px;">
+        <i class="fa-solid fa-arrow-right-to-bracket"></i> Giriş Yap
+      </button>
+    </div>
+
+    <div style="text-align: center; margin-top: 20px;">
+      <a href="{{ url_for('index') }}" style="color: var(--text-muted); font-size: 13px;">
+        &larr; Web Sitesine Geri Dön
+      </a>
+    </div>
+  </form>
+</div>
+
+</body>
+</html>

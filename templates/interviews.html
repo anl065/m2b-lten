@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+
+{% block title %}Metin2 Röportajları - M2Bülten{% endblock %}
+
+{% block content %}
+<div class="section-header">
+  <div>
+    <h2 class="section-title">
+      <i class="fa-solid fa-microphone-lines" style="color: #fbbf24;"></i> Metin2 Özel Röportajları
+    </h2>
+    <p style="color: var(--text-muted); font-size: 14px; margin-top: 4px;">Sunucu kurucuları, baş geliştiriciler, lonca liderleri ve popüler yayıncılar ile özel video ve yazılı röportajlar.</p>
+  </div>
+</div>
+
+<div class="interviews-grid">
+  {% for interview in interviews %}
+  <article class="interview-card">
+    <a href="{{ url_for('interview_detail', id=interview.id) }}" class="interview-thumb">
+      <img src="{{ interview.cover_image or 'https://images.unsplash.com/photo-1542751371-adc38448a05e?w=800&h=450&fit=crop' }}" alt="{{ interview.title }}">
+      <div class="play-badge">
+        <i class="fa-solid fa-play"></i>
+      </div>
+    </a>
+
+    <div class="interview-body">
+      <div class="interview-guest">
+        <i class="fa-solid fa-user-tie"></i> {{ interview.guest_name }} &bull; <span style="color: #9ca3af;">{{ interview.guest_title or interview.server_name }}</span>
+      </div>
+
+      <h4 class="interview-title">
+        <a href="{{ url_for('interview_detail', id=interview.id) }}">{{ interview.title }}</a>
+      </h4>
+
+      <p class="interview-summary">{{ interview.summary[:140] }}...</p>
+
+      <div class="interview-meta">
+        <span><i class="fa-regular fa-eye"></i> {{ interview.views }} İzlenme</span>
+        <a href="{{ url_for('interview_detail', id=interview.id) }}" style="color: #fbbf24; font-weight: 600;">
+          Röportajı İzle & Oku <i class="fa-solid fa-arrow-right"></i>
+        </a>
+      </div>
+    </div>
+  </article>
+  {% else %}
+  <div style="grid-column: 1 / -1; text-align: center; padding: 50px; background: var(--bg-card); border-radius: 8px;">
+    <p style="color: var(--text-muted);">Henüz yayınlanmış röportaj bulunmuyor.</p>
+  </div>
+  {% endfor %}
+</div>
+{% endblock %}

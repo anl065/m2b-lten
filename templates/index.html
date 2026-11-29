@@ -1,0 +1,257 @@
+{% extends "base.html" %}
+
+{% block content %}
+<!-- HERO BANNER -->
+<section class="hero-banner">
+  <div style="max-width: 820px;">
+    <div style="display: inline-flex; align-items: center; gap: 8px; background: rgba(220, 38, 38, 0.2); border: 1px solid rgba(220, 38, 38, 0.4); padding: 5px 14px; border-radius: 20px; font-size: 12px; color: #f87171; font-family: var(--font-sub); font-weight: 800; margin-bottom: 15px; letter-spacing: 0.5px;">
+      <i class="fa-solid fa-fire"></i> 2026 METİN2 SEZON TAKVİMİ & ÖZEL GELİŞTİRİCİ YAYINLARI
+    </div>
+    <h2 class="hero-title">Türkiye'nin En Kapsamlı <span>Metin2 Bülteni</span></h2>
+    <p class="hero-sub">Bu hafta açılacak yeni 1-99, 1-105 ve 55-120 sunucuları canlı geri sayımla takip edin, beğendiğiniz sunucuya <strong>Hype & Oy</strong> verin ve sunucu kurucuları ile yapılan özel video röportajları ilk siz izleyin!</p>
+
+    <div class="hero-stats">
+      <div class="stat-pill">
+        <i class="fa-solid fa-clock-rotate-left" style="font-size: 22px; color: #ef4444;"></i>
+        <div>
+          <div class="stat-num">{{ upcoming_count }}</div>
+          <div class="stat-text">Bu Hafta<br>Açılacak Sunucu</div>
+        </div>
+      </div>
+
+      <div class="stat-pill">
+        <i class="fa-solid fa-trophy" style="font-size: 22px; color: #fbbf24;"></i>
+        <div>
+          <div class="stat-num">1.250.000 TL</div>
+          <div class="stat-text">Toplam Dağıtılacak<br>Turnuva Ödülü</div>
+        </div>
+      </div>
+
+      <div class="stat-pill">
+        <i class="fa-solid fa-fire-flame-curved" style="font-size: 22px; color: #f97316;"></i>
+        <div>
+          <div class="stat-num">{{ total_votes }}</div>
+          <div class="stat-text">Kullanılan Oy<br>& Topluluk Hype'ı</div>
+        </div>
+      </div>
+
+      <div class="stat-pill">
+        <i class="fa-solid fa-microphone" style="font-size: 22px; color: #38bdf8;"></i>
+        <div>
+          <div class="stat-num">{{ interviews|length }}</div>
+          <div class="stat-text">Özel Video<br>Röportajı</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REAL-TIME SEARCH & TAB FILTER BAR -->
+<div class="search-filter-wrapper">
+  <div class="search-input-box">
+    <i class="fa-solid fa-magnifying-glass"></i>
+    <input type="text" id="serverSearchInput" placeholder="Sunucu adı, yapı tipi (1-99, 1-105) veya özellik ara (simyasız, farm...)" autocomplete="off">
+  </div>
+
+  <div class="filter-tabs">
+    <button type="button" class="filter-tab filter-tab-btn active" data-filter="all">Tüm Sunucular</button>
+    <button type="button" class="filter-tab filter-tab-btn" data-filter="this_week">🔥 Bu Hafta</button>
+    <button type="button" class="filter-tab filter-tab-btn" data-filter="1-99">1-99 Oldschool</button>
+    <button type="button" class="filter-tab filter-tab-btn" data-filter="1-105">1-105 Orta Emek</button>
+    <button type="button" class="filter-tab filter-tab-btn" data-filter="55-120">55-120 Farm</button>
+    <button type="button" class="filter-tab filter-tab-btn" data-filter="wslik">Wslik</button>
+  </div>
+</div>
+
+<!-- SECTION: BU HAFTA AÇILACAK SUNUCULAR -->
+<section style="margin-bottom: 45px;">
+  <div class="section-header">
+    <h3 class="section-title">
+      <i class="fa-solid fa-fire-flame-curved" style="color: #ef4444;"></i> Bu Hafta Açılacak Sunucular
+    </h3>
+    <a href="{{ url_for('servers_list', type='this_week') }}" class="section-link">
+      Tümünü Gör <i class="fa-solid fa-arrow-right"></i>
+    </a>
+  </div>
+
+  <div class="servers-grid">
+    {% for server in this_week_servers %}
+    <div class="server-card filterable-server-card {% if server.is_featured %}featured{% endif %}"
+         data-name="{{ server.name }}"
+         data-type="{{ server.server_type }}"
+         data-tags="{{ server.tags or '' }}"
+         data-this-week="{{ server.is_this_week }}">
+      {% if server.is_featured %}
+      <div class="vip-ribbon">VIP SPONSOR</div>
+      {% endif %}
+
+      <div class="server-header-cover" style="background-image: url('{{ server.banner_url or "https://images.unsplash.com/photo-1542751371-adc38448a05e?w=800&h=400&fit=crop" }}');">
+        <div class="online-status-badge">
+          <span class="pulse-dot"></span> {{ server.online_players or '2.500+ Aktif' }}
+        </div>
+        <div class="server-logo-wrap">
+          <img src="{{ server.logo_url or '/static/images/default_server.png' }}" alt="{{ server.name }}" class="server-logo">
+        </div>
+      </div>
+
+      <div class="server-card-body">
+        <div class="server-title-row">
+          <h4 class="server-name">{{ server.name }}</h4>
+          <span class="server-badge {% if server.is_featured %}gold{% endif %}">{{ server.server_type }}</span>
+        </div>
+
+        {% if server.reward_pool %}
+        <div class="server-reward">
+          <i class="fa-solid fa-award"></i> {{ server.reward_pool }}
+        </div>
+        {% endif %}
+
+        <!-- Feature Tags -->
+        {% if server.tags %}
+        <div class="server-tags-row">
+          {% for tag in server.tags.split(',') %}
+          <span class="tag-pill">{{ tag.strip() }}</span>
+          {% endfor %}
+        </div>
+        {% endif %}
+
+        <p class="server-desc">{{ server.description[:110] }}{% if server.description|length > 110 %}...{% endif %}</p>
+
+        <!-- Live Digital Countdown -->
+        <div class="countdown-box">
+          <div class="countdown-box-title">
+            <i class="fa-regular fa-clock"></i> Açılış: {{ server.opening_date }}
+          </div>
+          <div class="countdown-timer" data-countdown="{{ server.opening_date }}">
+            Hesaplanıyor...
+          </div>
+        </div>
+
+        <!-- Hype & Vote & Guilds Row -->
+        <div class="server-hype-row">
+          <button type="button" class="btn-vote-hype" data-server-id="{{ server.id }}" title="Bu sunucuyu destekle">
+            <i class="fa-regular fa-heart"></i> Hype Ver (<span class="vote-count">{{ server.votes_count or 150 }}</span>)
+          </button>
+          <div class="server-guilds-info">
+            <i class="fa-solid fa-shield"></i> {{ server.guild_count or 25 }}+ Lonca Kayıtlı
+          </div>
+        </div>
+
+        <div class="server-card-footer">
+          <a href="{{ url_for('server_detail', id=server.id) }}" class="btn-outline btn">
+            <i class="fa-solid fa-circle-info"></i> Detaylar
+          </a>
+          {% if server.video_trailer_url %}
+          <button type="button" class="btn-outline btn open-video-modal" data-video-id="{{ server.video_trailer_url }}" data-video-title="{{ server.name }} Tanıtım Fragmanı" style="color: #fbbf24; border-color: rgba(251,191,36,0.3);">
+            <i class="fa-solid fa-play"></i> Fragman
+          </button>
+          {% endif %}
+          {% if server.website_url %}
+          <a href="{{ server.website_url }}" target="_blank" rel="noopener noreferrer" class="btn-primary btn">
+            <i class="fa-solid fa-globe"></i> Siteye Git
+          </a>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+
+<!-- SECTION: RÖPORTAJLAR BÖLÜMÜ -->
+<section style="margin-bottom: 45px;">
+  <div class="section-header">
+    <h3 class="section-title">
+      <i class="fa-solid fa-video" style="color: #fbbf24;"></i> Özel Geliştirici & Yayıncı Röportajları
+    </h3>
+    <a href="{{ url_for('interviews_list') }}" class="section-link">
+      Tüm Röportajlar <i class="fa-solid fa-arrow-right"></i>
+    </a>
+  </div>
+
+  <div class="interviews-grid">
+    {% for interview in interviews %}
+    <article class="interview-card">
+      <div class="interview-thumb open-video-modal" style="cursor: pointer;" data-video-id="{{ interview.video_url }}" data-video-title="{{ interview.title }}">
+        <img src="{{ interview.cover_image or 'https://images.unsplash.com/photo-1542751371-adc38448a05e?w=800&h=450&fit=crop' }}" alt="{{ interview.title }}">
+        <div class="play-badge">
+          <i class="fa-solid fa-play"></i>
+        </div>
+      </div>
+
+      <div class="interview-body">
+        <div class="interview-guest">
+          <i class="fa-solid fa-user-tag"></i> {{ interview.guest_name }} &bull; <span style="color: #94a3b8;">{{ interview.server_name }}</span>
+        </div>
+
+        <h4 class="interview-title">
+          <a href="{{ url_for('interview_detail', id=interview.id) }}">{{ interview.title }}</a>
+        </h4>
+
+        <p class="interview-summary">{{ interview.summary[:130] }}...</p>
+
+        <div class="interview-meta">
+          <span><i class="fa-regular fa-eye"></i> {{ interview.views }} Görüntülenme</span>
+          <div style="display: flex; gap: 10px;">
+            <button type="button" class="open-video-modal" data-video-id="{{ interview.video_url }}" data-video-title="{{ interview.title }}" style="background: none; border: none; color: #ef4444; font-weight: 700; cursor: pointer; font-family: var(--font-sub);">
+              <i class="fa-solid fa-play"></i> Hemen İzle
+            </button>
+            <a href="{{ url_for('interview_detail', id=interview.id) }}" style="color: #fbbf24; font-weight: 700; font-family: var(--font-sub);">
+              Metni Oku &rarr;
+            </a>
+          </div>
+        </div>
+      </div>
+    </article>
+    {% endfor %}
+  </div>
+</section>
+
+<!-- SECTION: GÜNCEL METİN2 HABERLERİ -->
+<section style="margin-bottom: 35px;">
+  <div class="section-header">
+    <h3 class="section-title">
+      <i class="fa-solid fa-newspaper" style="color: #10b981;"></i> Metin2 Haberleri & Piyasa Gelişmeleri
+    </h3>
+    <a href="{{ url_for('news_list') }}" class="section-link">
+      Tüm Haberler <i class="fa-solid fa-arrow-right"></i>
+    </a>
+  </div>
+
+  <div class="news-grid">
+    {% for n in news_items %}
+    <article class="news-card">
+      <div class="news-card-img">
+        <img src="{{ n.image_url }}" alt="{{ n.title }}">
+      </div>
+      <div class="news-card-body">
+        <div class="news-category">{{ n.category }}</div>
+        <h4 class="news-title">
+          <a href="{{ url_for('news_detail', id=n.id) }}">{{ n.title }}</a>
+        </h4>
+        <p class="news-excerpt">{{ n.summary[:110] }}...</p>
+        <div style="margin-top: 14px; display: flex; justify-content: space-between; font-size: 13px;">
+          <span style="color: #64748b;">{{ n.created_at[:10] }}</span>
+          <a href="{{ url_for('news_detail', id=n.id) }}" style="color: #fbbf24; font-weight: 700; font-family: var(--font-sub);">
+            Devamını Oku &rarr;
+          </a>
+        </div>
+      </div>
+    </article>
+    {% endfor %}
+  </div>
+</section>
+
+<!-- CALL TO ACTION BANNER -->
+<section style="background: linear-gradient(135deg, rgba(28, 14, 18, 0.9), rgba(24, 25, 38, 0.95)); border: 1px solid rgba(220, 38, 38, 0.4); border-radius: 14px; padding: 35px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.6);">
+  <div>
+    <h3 style="font-family: var(--font-heading); color: #fff; font-size: 24px; margin-bottom: 6px;">Kendi Metin2 Sunucunu Binlerce Oyuncuya Tanıt!</h3>
+    <p style="color: #94a3b8; font-size: 14px; margin: 0;">Sunucunuzu ücretsiz takvime ekleyin veya sağ-sol kule afiş reklamlarıyla binlerce aktif oyuncuya anında ulaşın.</p>
+  </div>
+  <div style="display: flex; gap: 12px;">
+    <a href="{{ url_for('submit_server') }}" class="btn-primary">Hemen Sunucu Ekle</a>
+    <a href="{{ url_for('advertising') }}" class="btn-gold">Afiş Reklamı Ver</a>
+  </div>
+</section>
+
+{% endblock %}

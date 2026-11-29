@@ -1,0 +1,64 @@
+{% extends "admin/layout.html" %}
+
+{% block title %}Haber Yönetimi - M2Bülten Admin{% endblock %}
+
+{% block admin_content %}
+<div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 25px;">
+  <div>
+    <h1 style="font-family: var(--font-heading); font-size: 24px; color: #fff; margin: 0;">Haber & İçerik Yönetimi</h1>
+    <p style="color: var(--text-muted); font-size: 13px; margin: 4px 0 0 0;">Metin2 pazar haberlerini, lonca turnuva duyurularını ve rehberleri yayınlayın.</p>
+  </div>
+  <a href="{{ url_for('admin_news_add') }}" class="btn-primary">
+    <i class="fa-solid fa-plus"></i> Yeni Haber Ekle
+  </a>
+</div>
+
+<div class="card-box">
+  <div class="data-table-container">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Görsel</th>
+          <th>Haber Başlığı</th>
+          <th>Kategori</th>
+          <th>Tarih</th>
+          <th>Durum</th>
+          <th style="text-align: right;">İşlemler</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for n in news %}
+        <tr>
+          <td style="width: 70px;">
+            <img src="{{ n.image_url }}" style="width: 60px; height: 38px; border-radius: 4px; object-fit: cover;">
+          </td>
+          <td><strong>{{ n.title }}</strong></td>
+          <td><span class="server-badge gold">{{ n.category }}</span></td>
+          <td>{{ n.created_at[:10] }}</td>
+          <td>
+            {% if n.is_published %}
+            <span style="color: #10b981;"><i class="fa-solid fa-circle-check"></i> Yayında</span>
+            {% else %}
+            <span style="color: #6b7280;">Taslak</span>
+            {% endif %}
+          </td>
+          <td style="text-align: right; white-space: nowrap;">
+            <a href="{{ url_for('news_detail', id=n.id) }}" target="_blank" class="btn-outline" style="padding: 4px 8px; font-size: 12px; margin-right: 5px;">
+              <i class="fa-solid fa-eye"></i>
+            </a>
+            <a href="{{ url_for('admin_news_edit', id=n.id) }}" class="btn-outline" style="padding: 4px 8px; font-size: 12px; margin-right: 5px;">
+              <i class="fa-solid fa-pen"></i>
+            </a>
+            <form method="POST" action="{{ url_for('admin_news_delete', id=n.id) }}" style="display: inline;" onsubmit="return confirm('Bu haberi silmek istediğinize emin misiniz?');">
+              <button type="submit" class="btn-outline" style="padding: 4px 8px; font-size: 12px; color: #ef4444; border-color: rgba(239,68,68,0.3); cursor: pointer;">
+                <i class="fa-solid fa-trash"></i>
+              </button>
+            </form>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,99 @@
+{% extends "base.html" %}
+
+{% block title %}{{ interview.title }} - M2Bülten{% endblock %}
+
+{% block content %}
+<div style="margin-bottom: 25px;">
+  <a href="{{ url_for('interviews_list') }}" style="color: var(--text-muted); font-size: 13px;">
+    <i class="fa-solid fa-arrow-left"></i> Tüm Röportajlara Dön
+  </a>
+</div>
+
+<!-- INTERVIEW HEADER & GUEST INFO -->
+<div style="margin-bottom: 25px;">
+  <div style="display: inline-flex; align-items: center; gap: 8px; background: rgba(251, 191, 36, 0.15); border: 1px solid rgba(251, 191, 36, 0.3); padding: 4px 12px; border-radius: 4px; font-size: 12px; color: #fbbf24; font-family: var(--font-sub); font-weight: 700; margin-bottom: 10px;">
+    <i class="fa-solid fa-microphone"></i> M2BÜLTEN ÖZEL RÖPORTAJI
+  </div>
+  <h1 style="font-family: var(--font-heading); font-size: 28px; color: #fff; line-height: 1.3; margin-bottom: 12px;">
+    {{ interview.title }}
+  </h1>
+  <div style="display: flex; align-items: center; gap: 20px; font-size: 14px; color: #9ca3af;">
+    <div><i class="fa-solid fa-user-tie" style="color: #fbbf24;"></i> <strong>Konuk:</strong> {{ interview.guest_name }} ({{ interview.guest_title }})</div>
+    <div><i class="fa-solid fa-server" style="color: #ef4444;"></i> <strong>Proje:</strong> {{ interview.server_name }}</div>
+    <div><i class="fa-regular fa-eye"></i> {{ interview.views }} İzlenme</div>
+  </div>
+</div>
+
+<!-- VIDEO PLAYER SECTION -->
+{% if interview.video_url %}
+<div class="video-responsive-container">
+  {% if interview.video_type == 'youtube' %}
+    {# Parse youtube ID #}
+    {% set ytid = interview.video_url %}
+    {% if 'watch?v=' in ytid %}
+      {% set ytid = ytid.split('watch?v=')[1].split('&')[0] %}
+    {% elif 'youtu.be/' in ytid %}
+      {% set ytid = ytid.split('youtu.be/')[1].split('?')[0] %}
+    {% endif %}
+    <iframe src="https://www.youtube-nocookie.com/embed/{{ ytid }}?autoplay=0&rel=0" title="{{ interview.title }}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+  {% else %}
+    <video controls poster="{{ interview.cover_image }}">
+      <source src="{{ interview.video_url }}" type="video/mp4">
+      Tarayıcınız video oynatmayı desteklemiyor.
+    </video>
+  {% endif %}
+</div>
+{% endif %}
+
+<!-- INTERVIEW CONTENT GRID -->
+<div style="display: grid; grid-template-columns: 2.2fr 1fr; gap: 30px; margin-bottom: 40px;">
+  <!-- Left: Content Q&A -->
+  <div>
+    {% if interview.summary %}
+    <div class="card-box" style="background: rgba(220, 38, 38, 0.05); border-color: rgba(220, 38, 38, 0.3);">
+      <h3 style="font-family: var(--font-sub); font-size: 16px; color: #ef4444; font-weight: 700; margin-bottom: 8px;">
+        <i class="fa-solid fa-quote-left"></i> RÖPORTAJ ÖZETİ
+      </h3>
+      <p style="color: #d1d5db; font-size: 14px; line-height: 1.6; margin: 0;">{{ interview.summary }}</p>
+    </div>
+    {% endif %}
+
+    <div class="card-box">
+      <h3 style="font-family: var(--font-heading); font-size: 20px; color: #fff; margin-bottom: 20px; border-bottom: 1px solid var(--border-dark); padding-bottom: 10px;">
+        <i class="fa-solid fa-comments" style="color: #fbbf24;"></i> Soru & Cevap Detayları
+      </h3>
+
+      <div style="color: #e5e7eb; font-size: 15px; line-height: 1.8;">
+        {{ interview.content | safe }}
+      </div>
+    </div>
+  </div>
+
+  <!-- Right: Related Interviews & Guest Card -->
+  <div>
+    <div class="card-box">
+      <h4 style="font-family: var(--font-heading); font-size: 16px; color: #fff; margin-bottom: 15px;">Konuk Hakkında</h4>
+      <div style="text-align: center; margin-bottom: 15px;">
+        <img src="{{ interview.cover_image or '/static/images/default_server.png' }}" style="width: 80px; height: 80px; border-radius: 50%; object-fit: cover; border: 2px solid #fbbf24; margin-bottom: 10px;">
+        <h5 style="color: #fff; font-size: 16px; margin-bottom: 4px;">{{ interview.guest_name }}</h5>
+        <p style="color: #fbbf24; font-size: 12px; margin: 0;">{{ interview.guest_title }}</p>
+      </div>
+      <p style="color: var(--text-muted); font-size: 13px; text-align: center;">Bu röportaj M2Bülten editörleri tarafından {{ interview.created_at[:10] }} tarihinde gerçekleştirilmiştir.</p>
+    </div>
+
+    <!-- Related Interviews -->
+    <div class="card-box">
+      <h4 style="font-family: var(--font-heading); font-size: 16px; color: #fff; margin-bottom: 15px;">Diğer Röportajlar</h4>
+      {% for rel in related %}
+      <div style="display: flex; gap: 12px; margin-bottom: 14px; padding-bottom: 12px; border-bottom: 1px solid rgba(255,255,255,0.05);">
+        <img src="{{ rel.cover_image or '/static/images/default_server.png' }}" style="width: 60px; height: 45px; border-radius: 6px; object-fit: cover;">
+        <div>
+          <a href="{{ url_for('interview_detail', id=rel.id) }}" style="color: #fff; font-weight: 600; font-size: 13px; line-height: 1.3; display: block;">{{ rel.title[:55] }}...</a>
+          <span style="font-size: 11px; color: #9ca3af;">{{ rel.guest_name }}</span>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+{% endblock %}

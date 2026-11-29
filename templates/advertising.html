@@ -1,0 +1,115 @@
+{% extends "base.html" %}
+
+{% block title %}Reklam & Afiş Alanları - M2Bülten{% endblock %}
+
+{% block content %}
+<div class="section-header">
+  <div>
+    <h1 class="section-title">
+      <i class="fa-solid fa-rectangle-ad" style="color: #fbbf24;"></i> M2Bülten Reklam & Afiş Alanları
+    </h1>
+    <p style="color: var(--text-muted); font-size: 14px; margin-top: 4px;">Metin2 pazarının en aktif oyuncu kitlesine doğrudan ulaşın. Sunucunuzun açılışını kule afişleriyle duyurun!</p>
+  </div>
+</div>
+
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 25px; margin-bottom: 40px;">
+  <!-- Sol Kule Banner -->
+  <div class="card-box" style="border-color: rgba(217, 119, 6, 0.4); display: flex; flex-direction: column;">
+    <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px;">
+      <h3 style="font-family: var(--font-heading); font-size: 18px; color: #fff;">Sol Kule Afişi</h3>
+      <span class="server-badge gold">160 x 600 px</span>
+    </div>
+    <p style="color: var(--text-muted); font-size: 13px; margin-bottom: 15px; flex: 1;">
+      Sitenin sol tarafında tüm sayfalarda sabit (sticky) olarak görünen, sayfa kaydırılsa dahi kaybolmayan en yüksek tıklama oranına sahip reklam alanıdır.
+    </p>
+    <ul style="color: #d1d5db; font-size: 13px; list-style: none; margin-bottom: 20px; line-height: 1.8;">
+      <li><i class="fa-solid fa-check" style="color: #10b981;"></i> Masaüstü tüm sayfalarda sabit görünüm</li>
+      <li><i class="fa-solid fa-check" style="color: #10b981;"></i> Tıklama sayacı ve doğrudan linkleme</li>
+      <li><i class="fa-solid fa-check" style="color: #10b981;"></i> GIF veya PNG/JPG format desteği</li>
+    </ul>
+    <div style="background: rgba(0,0,0,0.4); padding: 12px; border-radius: 6px; text-align: center; margin-bottom: 15px;">
+      <span style="font-size: 12px; color: #9ca3af;">Haftalık / Aylık Rezervasyon İçin:</span>
+      <div style="color: #fbbf24; font-weight: 700; font-size: 15px; margin-top: 4px;">Discord veya E-posta</div>
+    </div>
+  </div>
+
+  <!-- Sağ Kule Banner -->
+  <div class="card-box" style="border-color: rgba(217, 119, 6, 0.4); display: flex; flex-direction: column;">
+    <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px;">
+      <h3 style="font-family: var(--font-heading); font-size: 18px; color: #fff;">Sağ Kule Afişi</h3>
+      <span class="server-badge gold">160 x 600 px</span>
+    </div>
+    <p style="color: var(--text-muted); font-size: 13px; margin-bottom: 15px; flex: 1;">
+      Sitenin sağ tarafında tüm sayfalarda sabit duran, yeni açılacak sunucuların logosunu ve ödül havuzunu en iyi yansıtan prestijli reklam alanıdır.
+    </p>
+    <ul style="color: #d1d5db; font-size: 13px; list-style: none; margin-bottom: 20px; line-height: 1.8;">
+      <li><i class="fa-solid fa-check" style="color: #10b981;"></i> %100 görünürlük garantisi</li>
+      <li><i class="fa-solid fa-check" style="color: #10b981;"></i> Doğrudan sunucu web sitenize yönlendirme</li>
+      <li><i class="fa-solid fa-check" style="color: #10b981;"></i> Canlı tıklama raporlaması</li>
+    </ul>
+    <div style="background: rgba(0,0,0,0.4); padding: 12px; border-radius: 6px; text-align: center; margin-bottom: 15px;">
+      <span style="font-size: 12px; color: #9ca3af;">Haftalık / Aylık Rezervasyon İçin:</span>
+      <div style="color: #fbbf24; font-weight: 700; font-size: 15px; margin-top: 4px;">Discord veya E-posta</div>
+    </div>
+  </div>
+
+  <!-- Tepe Sponsor Banner -->
+  <div class="card-box" style="border-color: rgba(220, 38, 38, 0.4); display: flex; flex-direction: column;">
+    <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px;">
+      <h3 style="font-family: var(--font-heading); font-size: 18px; color: #fff;">Tepe VIP Header Afişi</h3>
+      <span class="server-badge" style="background: rgba(220, 38, 38, 0.2); color: #f87171;">970 x 120 px</span>
+    </div>
+    <p style="color: var(--text-muted); font-size: 13px; margin-bottom: 15px; flex: 1;">
+      Anasayfa ve tüm içeriklerin en tepesinde ziyaretçinin karşılaştığı ilk sponsorluk alanı. Mobil ve masaüstü tam uyumludur.
+    </p>
+    <ul style="color: #d1d5db; font-size: 13px; list-style: none; margin-bottom: 20px; line-height: 1.8;">
+      <li><i class="fa-solid fa-check" style="color: #10b981;"></i> İlk bakış alanı (Above the fold)</li>
+      <li><i class="fa-solid fa-check" style="color: #10b981;"></i> Mobil cihazlarda tam genişlikte afiş</li>
+      <li><i class="fa-solid fa-check" style="color: #10b981;"></i> VIP Sponsor rozeti ile birlikte</li>
+    </ul>
+    <div style="background: rgba(0,0,0,0.4); padding: 12px; border-radius: 6px; text-align: center; margin-bottom: 15px;">
+      <span style="font-size: 12px; color: #9ca3af;">Haftalık / Aylık Rezervasyon İçin:</span>
+      <div style="color: #ef4444; font-weight: 700; font-size: 15px; margin-top: 4px;">Discord veya E-posta</div>
+    </div>
+  </div>
+
+  <!-- Video Röportaj Sponsorluğu -->
+  <div class="card-box" style="border-color: rgba(59, 130, 246, 0.4); display: flex; flex-direction: column;">
+    <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px;">
+      <h3 style="font-family: var(--font-heading); font-size: 18px; color: #fff;">Özel Video Röportajı</h3>
+      <span class="server-badge" style="background: rgba(59, 130, 246, 0.2); color: #60a5fa;">Video & Haber</span>
+    </div>
+    <p style="color: var(--text-muted); font-size: 13px; margin-bottom: 15px; flex: 1;">
+      Sunucu kurucunuzla veya ekibinizle sesli/yazılı soru-cevap röportajı hazırlanır, YouTube ve M2Bülten anasayfasında kalıcı olarak yayınlanır.
+    </p>
+    <ul style="color: #d1d5db; font-size: 13px; list-style: none; margin-bottom: 20px; line-height: 1.8;">
+      <li><i class="fa-solid fa-check" style="color: #10b981;"></i> Kalıcı içerik ve SEO değeri</li>
+      <li><i class="fa-solid fa-check" style="color: #10b981;"></i> Oyuncuların güvenini en çok artıran format</li>
+      <li><i class="fa-solid fa-check" style="color: #10b981;"></i> Discord ve sosyal medyada paylaşım</li>
+    </ul>
+    <div style="background: rgba(0,0,0,0.4); padding: 12px; border-radius: 6px; text-align: center; margin-bottom: 15px;">
+      <span style="font-size: 12px; color: #9ca3af;">Detaylı Bilgi & Paketler:</span>
+      <div style="color: #60a5fa; font-weight: 700; font-size: 15px; margin-top: 4px;">Discord veya E-posta</div>
+    </div>
+  </div>
+</div>
+
+<!-- CONTACT BOX -->
+<div class="card-box" style="text-align: center; max-width: 700px; margin: 0 auto; background: linear-gradient(180deg, #181926 0%, #12141c 100%);">
+  <div style="font-size: 32px; color: #fbbf24; margin-bottom: 10px;">
+    <i class="fa-solid fa-handshake"></i>
+  </div>
+  <h2 style="font-family: var(--font-heading); font-size: 22px; color: #fff; margin-bottom: 8px;">Reklam & Sponsorluk İletişimi</h2>
+  <p style="color: #9ca3af; font-size: 14px; margin-bottom: 20px;">
+    Reklam yerleştirmeleri, afiş tasarımı desteği veya özel paketler için Discord sunucumuzdan bilet açabilir veya e-posta gönderebilirsiniz.
+  </p>
+  <div style="display: flex; justify-content: center; gap: 15px; flex-wrap: wrap;">
+    <a href="{{ settings.discord_link }}" target="_blank" class="btn-primary" style="padding: 12px 25px;">
+      <i class="fa-brands fa-discord"></i> Discord'dan İletişime Geç
+    </a>
+    <a href="mailto:{{ settings.contact_email }}" class="btn-gold" style="padding: 12px 25px;">
+      <i class="fa-solid fa-envelope"></i> {{ settings.contact_email }}
+    </a>
+  </div>
+</div>
+{% endblock %}

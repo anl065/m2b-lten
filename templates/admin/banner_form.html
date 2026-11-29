@@ -1,0 +1,84 @@
+{% extends "admin/layout.html" %}
+
+{% block title %}{% if banner %}Afiş Düzenle{% else %}Yeni Afiş Yükle{% endif %} - M2Bülten Admin{% endblock %}
+
+{% block admin_content %}
+<div style="margin-bottom: 20px;">
+  <a href="{{ url_for('admin_banners') }}" style="color: var(--text-muted); font-size: 13px;">
+    &larr; Afiş Listesine Dön
+  </a>
+</div>
+
+<div class="card-box" style="max-width: 800px;">
+  <h2 style="font-family: var(--font-heading); font-size: 20px; color: #fff; margin-bottom: 20px;">
+    {% if banner %}<i class="fa-solid fa-pen-to-square" style="color: #fbbf24;"></i> Reklam Afişini Düzenle{% else %}<i class="fa-solid fa-image" style="color: #fbbf24;"></i> Yeni Reklam Afişi Yükle{% endif %}
+  </h2>
+
+  <form method="POST" enctype="multipart/form-data">
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+      <div class="form-group">
+        <label class="form-label">Afiş Konumu / Pozisyonu *</label>
+        {% set pos = banner.position if banner else 'left_skyscraper' %}
+        <select name="position" class="form-select" required>
+          <option value="left_skyscraper" {% if pos == 'left_skyscraper' %}selected{% endif %}>Sol Kule Sabit Afiş (160 x 600 px)</option>
+          <option value="right_skyscraper" {% if pos == 'right_skyscraper' %}selected{% endif %}>Sağ Kule Sabit Afiş (160 x 600 px)</option>
+          <option value="header_top" {% if pos == 'header_top' %}selected{% endif %}>Tepe VIP Header Sponsor (970 x 120 px)</option>
+          <option value="in_feed" {% if pos == 'in_feed' %}selected{% endif %}>Sunucu Listeleri Arası Banner</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Afiş Başlığı / Sponsor Adı</label>
+        <input type="text" name="title" class="form-control" value="{{ banner.title if banner else '' }}" placeholder="Örn: Ejder2 Büyük Açılış Afişi">
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Tıklanınca Açılacak Hedef Link (URL) *</label>
+      <input type="url" name="target_url" class="form-control" value="{{ banner.target_url if banner else '' }}" required placeholder="https://sunucunadresi.com">
+    </div>
+
+    <!-- Image upload and URL -->
+    <div class="card-box" style="background: #090a0f; border-color: rgba(217, 119, 6, 0.3); margin: 15px 0;">
+      <h4 style="color: #fbbf24; font-family: var(--font-sub); font-size: 15px; margin-bottom: 12px;">
+        <i class="fa-solid fa-upload"></i> Afiş Görseli Seçimi (GIF / PNG / JPG)
+      </h4>
+
+      {% if banner and banner.image_url %}
+      <div style="margin-bottom: 15px; text-align: center; background: #000; padding: 10px; border-radius: 6px;">
+        <p style="color: #9ca3af; font-size: 12px; margin-bottom: 6px;">Şu Anki Afiş Önizlemesi:</p>
+        <img src="{{ banner.image_url }}" style="max-height: 200px; max-width: 100%; border-radius: 4px; border: 1px solid rgba(251,191,36,0.4);">
+      </div>
+      {% endif %}
+
+      <div class="form-group">
+        <label class="form-label">Bilgisayardan Afiş Yükle (Önerilen: GIF veya PNG)</label>
+        <input type="file" name="banner_file" class="form-control" accept="image/*">
+      </div>
+
+      <div class="form-group" style="margin-bottom: 0;">
+        <label class="form-label">Veya Harici Afiş Resmi Linki (URL)</label>
+        <input type="text" name="image_url" class="form-control" value="{{ banner.image_url if banner else '' }}" placeholder="https://... veya boş bırakın">
+      </div>
+    </div>
+
+    <div style="display: flex; gap: 25px; margin: 20px 0; background: #08090d; padding: 15px; border-radius: 6px;">
+      <label class="form-check">
+        <input type="checkbox" name="is_active" value="1" {% if not banner or banner.is_active %}checked{% endif %}>
+        <span>✅ Afişi Hemen Yayına Al (Aktif)</span>
+      </label>
+
+      <div style="display: flex; align-items: center; gap: 8px;">
+        <label class="form-label" style="margin: 0; white-space: nowrap;">Sıralama Önceliği:</label>
+        <input type="number" name="order_num" value="{{ banner.order_num if banner else 0 }}" style="width: 70px;" class="form-control">
+      </div>
+    </div>
+
+    <div style="text-align: right; margin-top: 25px;">
+      <button type="submit" class="btn-primary" style="padding: 12px 28px;">
+        <i class="fa-solid fa-cloud-arrow-up"></i> {% if banner %}Afişi Güncelle{% else %}Afişi Yükle ve Yayınla{% endif %}
+      </button>
+    </div>
+  </form>
+</div>
+{% endblock %}
