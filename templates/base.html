@@ -50,18 +50,9 @@
       </nav>
 
       <div class="nav-actions">
-        <a href="{{ url_for('submit_server') }}" class="btn-primary">
-          <i class="fa-solid fa-plus"></i> Sunucu Ekle
+        <a href="{{ settings.discord_link }}" target="_blank" rel="noopener noreferrer" class="btn-outline" style="color: #fbbf24; border-color: rgba(251, 191, 36, 0.35);">
+          <i class="fa-brands fa-discord"></i> Discord
         </a>
-        {% if session.get('logged_in') %}
-        <a href="{{ url_for('admin_dashboard') }}" class="btn-gold">
-          <i class="fa-solid fa-shield-halved"></i> Yönetim
-        </a>
-        {% else %}
-        <a href="{{ url_for('admin_login') }}" class="btn-outline" title="Yönetici Girişi">
-          <i class="fa-solid fa-lock"></i>
-        </a>
-        {% endif %}
       </div>
     </div>
   </header>
