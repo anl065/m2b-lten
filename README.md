@@ -1,86 +1,73 @@
-# ⚔️ M2Bülten - Metin2 Haber, Sunucu Takvimi & Röportaj Portalı
+# ⚔️ M2Bülten - Metin2 AAA Haber, Sunucu Takvimi & Röportaj Portalı
 
 Türkiye'nin en kapsamlı, modern ve tam özellikli Metin2 portalı ve bülten yönetim sistemi.
 
 ---
 
-## 🌟 Temel Özellikler
+## 🌟 Gelişmiş Özellikler
 
-1. **Bu Hafta Açılacak Sunucular & Canlı Geri Sayım:**
-   - Açılış tarihi ve saatine göre saniyelik canlı geri sayım sayacı.
-   - 1-99 Oldschool, 1-105 Orta Emek, 55-120 Farm, 98-99 Wslik kategori filtreleri.
-   - Ödül havuzu (Turnuva ödülü) ve sunucu özellikleri kartları.
-   - VIP Sponsor sunucu öne çıkarma kurdelesi.
+1. **Ateş Parçacıkları Motoru (Ember Canvas):**
+   - Sayfa arka planında yükselen altın ve kırmızı köz/parçacık efektleri (Metin2 atmosferi).
 
-2. **Röportajlar & Video Yayını Bölümü:**
-   - Sunucu kurucuları, baş geliştiriciler ve yayıncılarla yapılan özel röportajlar.
-   - **Video Desteği:** YouTube video bağlantısı (ID) veya doğrudan panelden MP4 video dosyası yükleme.
-   - Soru & Cevap biçimlendirilmiş detay sayfaları ve izlenme sayaçları.
+2. **Canlı Dijital Geri Sayım & Online Durum Rozeti:**
+   - Gün / Saat / Dakika / Saniye bazında dijital gösterge kartları.
+   - Gerçek zamanlı sunucu durum rozeti (`🟢 4.500+ Beklenen Oyuncu` canlı nabız efekti).
 
-3. **Reklam & Afiş Alanları (Sağ / Sol Kule ve Tepe Header):**
-   - **Sol Kule Sabit Afiş (160x600 px):** Tüm sayfalarda kullanıcı kaydırdıkça sabit duran yüksek tıklama oranlı alan.
-   - **Sağ Kule Sabit Afiş (160x600 px):** Sağ tarafta sabit sponsor afişi.
-   - **Tepe Header VIP Afiş (970x120 px):** Anasayfa ve tüm sayfaların en üstünde yer alan sponsor afişi.
-   - **Mobil Uyumlu:** Küçük ekranlarda ve mobilde otomatik olarak düzeni bozmadan sponsor şeridine dönüşür.
-   - **Tıklama Takip Sistemi:** `/click/<banner_id>` üzerinden her afişin aldığı tıklama anlık olarak kaydedilir.
+3. **Topluluk Hype & Oylama Sistemi (AJAX):**
+   - Ziyaretçiler anasayfadan veya detay sayfasından sunuculara anında **Hype / Oy** verebilir.
+   - Sayfa yenilenmeden oy sayısı anlık güncellenir ve geri bildirim bildirimi (toast) çıkar.
 
-4. **Kapsamlı Yönetim Paneli (Admin Dashboard):**
-   - **URL:** `http://127.0.0.1:5000/admin/login`
-   - **Varsayılan Kullanıcı:** `admin`
-   - **Varsayılan Şifre:** `admin123` (Panelden tek tıkla değiştirilebilir)
-   - **Sunucu Yönetimi:** Yeni sunucu ekleme, düzenleme, silme, haftanın sunucusu yapma.
-   - **Röportaj & Video Yönetimi:** Video yükleme / link ekleme, kapak görseli, soru-cevap metni yazma.
-   - **Reklam & Afiş Yönetimi:** Sol/Sağ/Tepe afişleri için GIF veya PNG yükleme, hedef link belirleme, aktif/pasif yapma.
-   - **Haber Yönetimi:** Pazar ve turnuva haberleri yayınlama.
-   - **Site Ayarları:** Kayan duyuru bandı (ticker), site başlığı, Discord linki, iletişim e-postası ve admin şifresi değiştirme.
+4. **Anlık Arama & Çoklu Filtreleme Motoru:**
+   - Arama kutusuna sunucu adı, yapı tipi (1-99, 1-105) veya özellik yazdığınız anda kartlar sayfa yenilenmeden filtrelenir.
+
+5. **Sinema Modu (Theater Video Player Modal):**
+   - Tanıtım fragmanları veya röportaj videoları karanlık sinema penceresinde sayfa terk edilmeden izlenir.
+
+6. **Reklam & Afiş Yönetimi (Sağ / Sol Kule ve Tepe Header):**
+   - **Sol Kule Sabit Afiş (160x600 px):** Sayfa kaydırıldıkça sabit kalan alan.
+   - **Sağ Kule Sabit Afiş (160x600 px):** Sağ kenarda sabit sponsor kule alanı.
+   - **Tepe Header VIP Afiş (970x120 px):** Büyük sponsorluk alanı.
+   - Panelde anlık tıklama raporlaması.
+
+7. **Yönetim Paneli & Chart.js Analitik Grafikleri:**
+   - **Giriş:** `http://127.0.0.1:5000/admin/login` (admin / admin123)
+   - 📊 **Sunucu Yapıları Dağılımı:** Hangi tür sunucuların yoğunlukta olduğunu gösteren halka grafik.
+   - 📈 **Reklam Afişi Tıklama Performansı:** Hangi afişin ne kadar tıklandığını gösteren çubuk grafik.
+   - Sunucu, Röportaj, Afiş ve Haber yönetimi.
 
 ---
 
-## 🌐 Domain (Alan Adı) ve %100 Ücretsiz Yayına Alma Rehberi
+## 🚀 Render.com Üzerinde %100 Ücretsiz Yayına Alma (Seçenek A)
 
-Kullanıcı talebinde belirtilen `m2bülten.net` konusu hakkında:
+Proje Render.com için özel olarak yapılandırılmıştır (`render.yaml`, `Procfile`, `requirements.txt` ve Git repo hazır).
 
-### 1. `.net` Uzantısı Hakkında Önemli Bilgi:
-- Uluslararası kurallar gereği resmi `.net` alan adları ICANN tarafından yönetilir ve tamamen ücretsiz tescil edilemez (yıllık ortalama $10-12 civarındadır).
-- İleride `m2bulten.net` veya `m2bülten.net` satın aldığınızda, aşağıdaki ücretsiz hosting servislerine **tek tıkla ve 0 TL ek ücretle** bağlayabilirsiniz.
+### 3 Adımda Yayınlama:
 
-### 2. %100 ÜCRETSİZ Yayına Alma Seçenekleri (Hemen Şimdi):
+1. **GitHub'da Depo Oluşturun:**
+   - [GitHub.com](https://github.com/new) adresine gidip `m2bulten` adında yeni bir boş repo açın.
 
-#### Seçenek A: Render.com (Önerilen - Ücretsiz Python/Flask Hosting)
-1. Kodları GitHub hesabınıza yükleyin (`git push`).
-2. [Render.com](https://render.com) üzerinde ücretsiz hesap açın.
-3. **New Web Service** seçin ve GitHub deponuzu bağlayın.
-4. Ayarlar:
-   - **Build Command:** `pip install -r requirements.txt`
-   - **Start Command:** `python app.py`
-5. Siteniz anında `https://m2bulten.onrender.com` olarak **ömür boyu ücretsiz** yayına açılır!
+2. **Kodları Gönderin:**
+   - Proje klasöründeki `deploy_render.bat` dosyasını çift tıklatın ve GitHub linkinizi yapıştırın.
+   *(Veya terminalden:)*
+   ```bash
+   cd C:\Users\pc\.gemini\antigravity\scratch\m2bulten
+   git remote add origin https://github.com/KULLANICI_ADINIZ/m2bulten.git
+   git push -u origin main
+   ```
 
-#### Seçenek B: PythonAnywhere (0 TL)
-1. [PythonAnywhere.com](https://www.pythonanywhere.com)'da ücretsiz hesap oluşturun.
-2. Web sekmesinden Flask projesi seçin ve dosyaları yükleyin.
-3. Siteniz `https://m2bulten.pythonanywhere.com` olarak ücretsiz çalışır.
-
-#### Seçenek C: Vercel / Railway
-- Projeyi GitHub üzerinden Vercel veya Railway'e bağlayarak ücretsiz subdomain (`m2bulten.vercel.app`) ile hemen yayınlayabilirsiniz.
+3. **Render.com'da 1-Tıkla Başlatın:**
+   - [dashboard.render.com](https://dashboard.render.com/select-repo?type=web) adresine gidin.
+   - GitHub deponuzu seçin. `render.yaml` sayesinde tüm ayarlar otomatik dolacaktır.
+   - **Apply / Create** butonuna basın.
+   - Siteniz birkaç dakika içinde `https://m2bulten.onrender.com` adresinde **ömür boyu ücretsiz** çalışmaya başlayacaktır!
 
 ---
 
 ## 💻 Yerel Ortamda Çalıştırma
 
 ```bash
-# Proje dizinine gidin
 cd C:\Users\pc\.gemini\antigravity\scratch\m2bulten
-
-# Gerekli kütüphaneleri yükleyin
-pip install -r requirements.txt
-
-# Veritabanını hazırlayın ve tohum verileri yükleyin
-python database.py
-
-# Sunucuyu başlatın
 python app.py
 ```
-
-Tarayıcınızda açın:
 👉 **Web Sitesi:** [http://127.0.0.1:5000](http://127.0.0.1:5000)  
 👉 **Yönetim Paneli:** [http://127.0.0.1:5000/admin/login](http://127.0.0.1:5000/admin/login)
