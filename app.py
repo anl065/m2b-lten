@@ -202,35 +202,7 @@ def advertising():
 
 @app.route('/submit-server', methods=['GET', 'POST'])
 def submit_server():
-    if request.method == 'POST':
-        name = request.form.get('name')
-        server_type = request.form.get('server_type')
-        opening_date = request.form.get('opening_date')
-        website_url = request.form.get('website_url')
-        discord_url = request.form.get('discord_url')
-        reward_pool = request.form.get('reward_pool')
-        description = request.form.get('description')
-        tags = request.form.get('tags', 'Simyasız, Kuşaksız, Offline Pazar')
-        
-        logo_url = '/static/images/default_server.png'
-        if 'logo' in request.files:
-            file = request.files['logo']
-            if file and allowed_file(file.filename):
-                filename = secure_filename(f"server_{int(datetime.now().timestamp())}_{file.filename}")
-                file.save(os.path.join(app.config['UPLOAD_FOLDER'], filename))
-                logo_url = f"/static/uploads/{filename}"
-                
-        db = get_db()
-        db.execute('''
-            INSERT INTO servers (name, server_type, opening_date, website_url, discord_url, logo_url, reward_pool, description, tags, is_this_week, status)
-            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, 1, 'active')
-        ''', (name, server_type, opening_date, website_url, discord_url, logo_url, reward_pool, description, tags))
-        db.commit()
-        
-        flash('Sunucunuz başarıyla eklendi ve listede yayına alındı!', 'success')
-        return redirect(url_for('servers_list'))
-        
-    return render_template('submit_server.html')
+    return redirect(url_for('advertising'))
 
 @app.route('/click/<int:banner_id>')
 def track_click(banner_id):

@@ -245,12 +245,16 @@
 <!-- CALL TO ACTION BANNER -->
 <section style="background: linear-gradient(135deg, rgba(28, 14, 18, 0.9), rgba(24, 25, 38, 0.95)); border: 1px solid rgba(220, 38, 38, 0.4); border-radius: 14px; padding: 35px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.6);">
   <div>
-    <h3 style="font-family: var(--font-heading); color: #fff; font-size: 24px; margin-bottom: 6px;">Kendi Metin2 Sunucunu Binlerce Oyuncuya Tanıt!</h3>
-    <p style="color: #94a3b8; font-size: 14px; margin: 0;">Sunucunuzu ücretsiz takvime ekleyin veya sağ-sol kule afiş reklamlarıyla binlerce aktif oyuncuya anında ulaşın.</p>
+    <h3 style="font-family: var(--font-heading); color: #fff; font-size: 24px; margin-bottom: 6px;">Metin2 Sunucunuzun Reklam ve Tanıtımını Başlatın!</h3>
+    <p style="color: #94a3b8; font-size: 14px; margin: 0;">Sağ-sol kule afişleri, tepe sponsorlukları ve özel video röportaj paketlerimizle sunucunuzu binlerce aktif oyuncuya duyurun.</p>
   </div>
-  <div style="display: flex; gap: 12px;">
-    <a href="{{ url_for('submit_server') }}" class="btn-primary">Hemen Sunucu Ekle</a>
-    <a href="{{ url_for('advertising') }}" class="btn-gold">Afiş Reklamı Ver</a>
+  <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+    <a href="{{ url_for('advertising') }}" class="btn-primary" style="padding: 12px 24px;">
+      <i class="fa-solid fa-rectangle-ad"></i> Afiş Reklamı Ver
+    </a>
+    <a href="{{ settings.discord_link }}" target="_blank" rel="noopener noreferrer" class="btn-gold" style="padding: 12px 24px;">
+      <i class="fa-brands fa-discord"></i> Sponsorluk İletişimi
+    </a>
   </div>
 </section>
 
