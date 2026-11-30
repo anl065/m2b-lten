@@ -17,31 +17,33 @@
   <h1 style="font-family: var(--font-heading); font-size: 28px; color: #fff; line-height: 1.3; margin-bottom: 12px;">
     {{ interview.title }}
   </h1>
-  <div style="display: flex; align-items: center; gap: 20px; font-size: 14px; color: #9ca3af;">
+  <div style="display: flex; align-items: center; gap: 20px; font-size: 14px; color: #9ca3af; flex-wrap: wrap;">
     <div><i class="fa-solid fa-user-tie" style="color: #fbbf24;"></i> <strong>Konuk:</strong> {{ interview.guest_name }} ({{ interview.guest_title }})</div>
     <div><i class="fa-solid fa-server" style="color: #ef4444;"></i> <strong>Proje:</strong> {{ interview.server_name }}</div>
     <div><i class="fa-regular fa-eye"></i> {{ interview.views }} İzlenme</div>
   </div>
 </div>
 
-<!-- VIDEO PLAYER SECTION -->
+<!-- VIDEO PLAYER SECTION (FULL WIDTH CINEMA DISPLAY) -->
 {% if interview.video_url %}
-<div class="video-responsive-container">
-  {% if interview.video_type == 'youtube' %}
-    {# Parse youtube ID #}
-    {% set ytid = interview.video_url %}
-    {% if 'watch?v=' in ytid %}
-      {% set ytid = ytid.split('watch?v=')[1].split('&')[0] %}
-    {% elif 'youtu.be/' in ytid %}
-      {% set ytid = ytid.split('youtu.be/')[1].split('?')[0] %}
+<div style="position: relative; margin-bottom: 35px;">
+  <div style="position: absolute; inset: -15px; background: radial-gradient(circle, rgba(220, 38, 38, 0.25) 0%, transparent 70%); filter: blur(25px); z-index: 1; pointer-events: none;"></div>
+  <div class="video-responsive-container" style="position: relative; z-index: 2;">
+    {% if interview.video_type == 'youtube' %}
+      {% set ytid = interview.video_url %}
+      {% if 'watch?v=' in ytid %}
+        {% set ytid = ytid.split('watch?v=')[1].split('&')[0] %}
+      {% elif 'youtu.be/' in ytid %}
+        {% set ytid = ytid.split('youtu.be/')[1].split('?')[0] %}
+      {% endif %}
+      <iframe src="https://www.youtube-nocookie.com/embed/{{ ytid }}?autoplay=0&rel=0" title="{{ interview.title }}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+    {% else %}
+      <video controls poster="{{ interview.cover_image }}" style="width: 100%; height: 100%; object-fit: cover;">
+        <source src="{{ interview.video_url }}" type="video/mp4">
+        Tarayıcınız video oynatmayı desteklemiyor.
+      </video>
     {% endif %}
-    <iframe src="https://www.youtube-nocookie.com/embed/{{ ytid }}?autoplay=0&rel=0" title="{{ interview.title }}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-  {% else %}
-    <video controls poster="{{ interview.cover_image }}">
-      <source src="{{ interview.video_url }}" type="video/mp4">
-      Tarayıcınız video oynatmayı desteklemiyor.
-    </video>
-  {% endif %}
+  </div>
 </div>
 {% endif %}
 
