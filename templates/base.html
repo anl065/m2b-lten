@@ -61,7 +61,6 @@
   {% if banners.left_skyscraper %}
   <aside class="side-banner left" aria-label="Sol Reklam Afişi">
     <a href="{{ url_for('track_click', banner_id=banners.left_skyscraper.id) }}" target="_blank" rel="noopener noreferrer" class="banner-ad-box">
-      <span class="ad-badge">SPONSOR AFİŞ</span>
       <img src="{{ banners.left_skyscraper.image_url }}" alt="{{ banners.left_skyscraper.title or 'Metin2 Reklam Afişi' }}">
     </a>
   </aside>
@@ -70,7 +69,6 @@
   {% if banners.right_skyscraper %}
   <aside class="side-banner right" aria-label="Sağ Reklam Afişi">
     <a href="{{ url_for('track_click', banner_id=banners.right_skyscraper.id) }}" target="_blank" rel="noopener noreferrer" class="banner-ad-box">
-      <span class="ad-badge">SPONSOR AFİŞ</span>
       <img src="{{ banners.right_skyscraper.image_url }}" alt="{{ banners.right_skyscraper.title or 'Metin2 Reklam Afişi' }}">
     </a>
   </aside>
@@ -93,13 +91,11 @@
       <div class="mobile-sponsor-strip">
         {% if banners.left_skyscraper %}
         <a href="{{ url_for('track_click', banner_id=banners.left_skyscraper.id) }}" target="_blank" class="mobile-sponsor-card">
-          <span class="ad-badge">SPONSOR AFİŞ</span>
           <img src="{{ banners.left_skyscraper.image_url }}" alt="{{ banners.left_skyscraper.title }}">
         </a>
         {% endif %}
         {% if banners.right_skyscraper %}
         <a href="{{ url_for('track_click', banner_id=banners.right_skyscraper.id) }}" target="_blank" class="mobile-sponsor-card">
-          <span class="ad-badge">SPONSOR AFİŞ</span>
           <img src="{{ banners.right_skyscraper.image_url }}" alt="{{ banners.right_skyscraper.title }}">
         </a>
         {% endif %}
