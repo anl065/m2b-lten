@@ -1,13 +1,13 @@
 @echo off
 chcp 65001 >nul
 echo ========================================================
-echo        ⚔️ M2BÜLTEN - RENDER.COM 1-TIKLA YAYINLAMA ⚔️
+echo        ⚔️ M2MANŞET - RENDER.COM 1-TIKLA YAYINLAMA ⚔️
 echo ========================================================
 echo.
 echo Bu araç projenizi GitHub'a yükleyerek Render.com üzerinde
 echo %100 ÜCRETSİZ olarak hemen yayına açmanızı sağlar.
 echo.
-set /p REPO_URL="GitHub Repository URL'nizi yapıştırın (Örn: https://github.com/adiniz/m2bulten.git): "
+set /p REPO_URL="GitHub Repository URL'nizi yapıştırın (Örn: https://github.com/adiniz/m2manset.git): "
 
 if "%REPO_URL%"=="" (
     echo [HATA] Bir GitHub URL'si girmediniz!

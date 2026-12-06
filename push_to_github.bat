@@ -2,7 +2,7 @@
 chcp 65001 >nul
 cd /d "C:\Users\pc\.gemini\antigravity\scratch\m2bulten"
 echo =======================================================
-echo      ⚔️ M2BÜLTEN - GITHUB'A YÜKLEME ARACI ⚔️
+echo      ⚔️ M2MANŞET - GITHUB'A YÜKLEME ARACI ⚔️
 echo =======================================================
 echo.
 echo Hedef Depo: https://github.com/anl065/m2b-lten.git

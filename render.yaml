@@ -1,6 +1,6 @@
 services:
   - type: web
-    name: m2bulten
+    name: m2manset
     runtime: python
     plan: free
     buildCommand: pip install -r requirements.txt

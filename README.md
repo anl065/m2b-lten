@@ -1,6 +1,6 @@
-# ⚔️ M2Bülten - Metin2 AAA Haber, Sunucu Takvimi & Röportaj Portalı
+# ⚔️ M2Manşet - Metin2 AAA Haber, Sunucu Takvimi & Röportaj Portalı
 
-Türkiye'nin en kapsamlı, modern ve tam özellikli Metin2 portalı ve bülten yönetim sistemi.
+Türkiye'nin en kapsamlı, modern ve tam özellikli Metin2 haber, sunucu takvimi ve manşet portalı.
 
 ---
 
@@ -44,14 +44,14 @@ Proje Render.com için özel olarak yapılandırılmıştır (`render.yaml`, `Pr
 ### 3 Adımda Yayınlama:
 
 1. **GitHub'da Depo Oluşturun:**
-   - [GitHub.com](https://github.com/new) adresine gidip `m2bulten` adında yeni bir boş repo açın.
+   - [GitHub.com](https://github.com/new) adresine gidip `m2manset` adında yeni bir boş repo açın.
 
 2. **Kodları Gönderin:**
    - Proje klasöründeki `deploy_render.bat` dosyasını çift tıklatın ve GitHub linkinizi yapıştırın.
    *(Veya terminalden:)*
    ```bash
    cd C:\Users\pc\.gemini\antigravity\scratch\m2bulten
-   git remote add origin https://github.com/KULLANICI_ADINIZ/m2bulten.git
+   git remote add origin https://github.com/KULLANICI_ADINIZ/m2manset.git
    git push -u origin main
    ```
 
@@ -59,7 +59,7 @@ Proje Render.com için özel olarak yapılandırılmıştır (`render.yaml`, `Pr
    - [dashboard.render.com](https://dashboard.render.com/select-repo?type=web) adresine gidin.
    - GitHub deponuzu seçin. `render.yaml` sayesinde tüm ayarlar otomatik dolacaktır.
    - **Apply / Create** butonuna basın.
-   - Siteniz birkaç dakika içinde `https://m2bulten.onrender.com` adresinde **ömür boyu ücretsiz** çalışmaya başlayacaktır!
+   - Siteniz birkaç dakika içinde `https://m2manset.onrender.com` adresinde **ömür boyu ücretsiz** çalışmaya başlayacaktır!
 
 ---
 

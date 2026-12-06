@@ -11,7 +11,7 @@ from werkzeug.utils import secure_filename
 from database import get_db, init_db
 
 app = Flask(__name__)
-app.secret_key = 'm2bulten_secret_key_metin2_gaming_2026'
+app.secret_key = 'm2manset_secret_key_metin2_gaming_2026'
 
 # Ensure DB and tables are initialized on startup (essential for Gunicorn / Render)
 init_db()
@@ -727,5 +727,5 @@ def admin_settings():
 
 if __name__ == '__main__':
     init_db()
-    print("M2Bülten sunucusu http://127.0.0.1:5000 adresinde başlatılıyor...")
+    print("M2Manşet sunucusu http://127.0.0.1:5000 adresinde başlatılıyor...")
     app.run(host='0.0.0.0', port=5000, debug=True)

@@ -1,6 +1,6 @@
 {% extends "admin/layout.html" %}
 
-{% block title %}Yönetim Gösterge Paneli - M2Bülten{% endblock %}
+{% block title %}Yönetim Gösterge Paneli - M2Manşet{% endblock %}
 
 {% block admin_content %}
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
@@ -8,7 +8,7 @@
 <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 25px; flex-wrap: wrap; gap: 15px;">
   <div>
     <h1 style="font-family: var(--font-heading); font-size: 26px; color: #fff; margin: 0;">Yönetim & Analitik Kontrol Paneli</h1>
-    <p style="color: var(--text-muted); font-size: 13px; margin: 4px 0 0 0;">M2Bülten sunucu, afiş performansı ve topluluk oyları kontrol merkezi.</p>
+    <p style="color: var(--text-muted); font-size: 13px; margin: 4px 0 0 0;">M2Manşet sunucu, afiş performansı ve topluluk oyları kontrol merkezi.</p>
   </div>
   <div style="display: flex; gap: 10px; flex-wrap: wrap;">
     <a href="{{ url_for('admin_servers_add') }}" class="btn-primary" style="font-size: 13px;">

@@ -1,6 +1,6 @@
 {% extends "base.html" %}
 
-{% block title %}{{ item.title }} - M2Bülten{% endblock %}
+{% block title %}{{ item.title }} - M2Manşet{% endblock %}
 
 {% block content %}
 <div style="margin-bottom: 25px;">
@@ -19,7 +19,7 @@
   </h1>
 
   <div style="font-size: 13px; color: #9ca3af; margin-bottom: 25px; border-bottom: 1px solid var(--border-dark); padding-bottom: 15px;">
-    <i class="fa-regular fa-clock"></i> Yayınlanma: {{ item.created_at[:10] }} &bull; M2Bülten Editör Masası
+    <i class="fa-regular fa-clock"></i> Yayınlanma: {{ item.created_at[:10] }} &bull; M2Manşet Editör Masası
   </div>
 
   {% if item.image_url %}

@@ -1,6 +1,6 @@
 {% extends "admin/layout.html" %}
 
-{% block title %}{% if interview %}Röportaj Düzenle{% else %}Yeni Röportaj Ekle{% endif %} - M2Bülten Admin{% endblock %}
+{% block title %}{% if interview %}Röportaj Düzenle{% else %}Yeni Röportaj Ekle{% endif %} - M2Manşet Admin{% endblock %}
 
 {% block admin_content %}
 <div style="margin-bottom: 20px;">
@@ -90,7 +90,7 @@
 
     <div class="form-group">
       <label class="form-label">Röportaj Tam Metni (Soru - Cevap Formatı, HTML destekli)</label>
-      <textarea name="content" rows="12" class="form-control" placeholder="<h3>M2Bülten: Sunucunuz hakkında bilgi verir misiniz?</h3><p><strong>[TL] Alihan:</strong> ...</p>">{{ interview.content if interview else '' }}</textarea>
+      <textarea name="content" rows="12" class="form-control" placeholder="<h3>M2Manşet: Sunucunuz hakkında bilgi verir misiniz?</h3><p><strong>[TL] Alihan:</strong> ...</p>">{{ interview.content if interview else '' }}</textarea>
       <small style="color: var(--text-muted); font-size: 11px;">HTML etiketleri (&lt;h3&gt;, &lt;p&gt;, &lt;strong&gt;) kullanabilirsiniz.</small>
     </div>
 
