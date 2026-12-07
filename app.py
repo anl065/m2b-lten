@@ -735,14 +735,13 @@ def admin_studio():
     obs_overlay = '/static/images/m2manset_obs_overlay_1920x1080.png'
 
     if request.method == 'POST':
-        subtitle = request.form.get('subtitle', 'ÖZEL RÖPORTAJ  •  SEKTÖR ANALİZİ').strip()
-        site_domain = request.form.get('site_domain', 'M2MANŞET.NET').strip()
+        subtitle = request.form.get('subtitle', 'Ö Z E L   R Ö P O R T A J').strip()
         action = request.form.get('action', 'frame')
 
         if action == 'obs_overlay':
             out_name = f"obs_overlay_{int(datetime.now().timestamp())}.png"
             out_path = os.path.join(app.config['UPLOAD_FOLDER'], out_name)
-            build_transparent_obs_overlay(out_path, subtitle=subtitle, site_domain=site_domain)
+            build_transparent_obs_overlay(out_path, subtitle=subtitle)
             obs_overlay = f"/static/uploads/{out_name}"
             flash('1920x1080 Şeffaf OBS Yayın Overlayi başarıyla oluşturuldu!', 'success')
         else:
@@ -754,7 +753,7 @@ def admin_studio():
 
                 out_name = f"studio_framed_{int(datetime.now().timestamp())}.png"
                 out_path = os.path.join(app.config['UPLOAD_FOLDER'], out_name)
-                build_framed_interview(src_path, out_path, subtitle=subtitle, site_domain=site_domain)
+                build_framed_interview(src_path, out_path, subtitle=subtitle)
                 generated_image = f"/static/uploads/{out_name}"
                 flash('Görsel 1920x1080 Premium M2Manşet Çerçevesine alındı!', 'success')
             else:
