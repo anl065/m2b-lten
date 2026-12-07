@@ -332,32 +332,44 @@ def fit_and_grade_cam(cam_img, target_size, radius=18):
     return graded
 
 
-# Balanced Executive 1920x1080 Geometry
+# Balanced Executive 1920x1080 Geometry (leaves M2MANSET dragon crest, side M2 banners, center M2 pillar & floor completely unclipped!)
 W, H = 1920, 1080
-CAM_W, CAM_H = 776, 436
-GAP_X = 48
-GAP_Y = 34
-LEFT_X = (W - (CAM_W * 2 + GAP_X)) // 2  # 160
-RIGHT_X = LEFT_X + CAM_W + GAP_X         # 984
-TOP_Y = 132
-BOT_X = (W - CAM_W) // 2                 # 572
-BOT_Y = TOP_Y + CAM_H + GAP_Y            # 602
+CAM_W, CAM_H = 668, 376
+GAP_X = 144
+GAP_Y = 24
+LEFT_X = (W - (CAM_W * 2 + GAP_X)) // 2  # 220
+RIGHT_X = LEFT_X + CAM_W + GAP_X         # 1032
+TOP_Y = 258
+BOT_X = (W - CAM_W) // 2                 # 626
+BOT_Y = TOP_Y + CAM_H + GAP_Y            # 658
 
 BOX_CAM1 = (LEFT_X, TOP_Y, LEFT_X + CAM_W, TOP_Y + CAM_H)
 BOX_CAM2 = (RIGHT_X, TOP_Y, RIGHT_X + CAM_W, TOP_Y + CAM_H)
 BOX_CAM3 = (BOT_X, BOT_Y, BOT_X + CAM_W, BOT_Y + CAM_H)
 
+EPIC_BG_PATH = os.path.join(BASE_DIR, 'static', 'images', 'epic_studio_bg_1920x1080.png')
 
-def build_framed_interview(source_path, output_path, subtitle="Ö Z E L   R Ö P O R T A J", site_domain=None):
+
+def load_epic_background():
+    if os.path.exists(EPIC_BG_PATH):
+        return Image.open(EPIC_BG_PATH).convert('RGBA').resize((W, H), Image.Resampling.LANCZOS)
+    canvas = create_luxury_studio_bg(W, H)
+    return draw_executive_header(canvas)
+
+
+def build_framed_interview(source_path, output_path, subtitle=None, site_domain=None):
     src = Image.open(source_path)
     cam1_raw, cam2_raw, cam3_raw = extract_3cam_panels(src)
 
-    canvas = create_luxury_studio_bg(W, H)
-    canvas = draw_executive_header(canvas, subtitle=subtitle)
+    canvas = load_epic_background()
+    if subtitle and subtitle.strip() and subtitle.strip() != "Ö Z E L   R Ö P O R T A J":
+        draw = ImageDraw.Draw(canvas)
+        f_sub = load_font(['seguisb.ttf', 'segoeui.ttf', 'arialbd.ttf'], 15)
+        draw.text((W // 2, 224), subtitle.strip(), font=f_sub, fill=(253, 224, 71, 235), anchor="mm")
 
     for box, cam_raw in [(BOX_CAM1, cam1_raw), (BOX_CAM2, cam2_raw), (BOX_CAM3, cam3_raw)]:
-        canvas = draw_luxury_bezel(canvas, box, radius=18)
-        cam_ready = fit_and_grade_cam(cam_raw, (CAM_W, CAM_H), radius=18)
+        canvas = draw_luxury_bezel(canvas, box, radius=16)
+        cam_ready = fit_and_grade_cam(cam_raw, (CAM_W, CAM_H), radius=16)
         canvas.paste(cam_ready, (box[0], box[1]), cam_ready)
 
     os.makedirs(os.path.dirname(output_path), exist_ok=True)
@@ -365,19 +377,18 @@ def build_framed_interview(source_path, output_path, subtitle="Ö Z E L   R Ö P
     return output_path
 
 
-def build_transparent_obs_overlay(output_path, subtitle="Ö Z E L   R Ö P O R T A J", site_domain=None):
+def build_transparent_obs_overlay(output_path, subtitle=None, site_domain=None):
     """Build a 1920x1080 transparent PNG overlay for OBS Studio / Premiere Pro with 3 camera cutouts."""
-    canvas = create_luxury_studio_bg(W, H)
-    canvas = draw_executive_header(canvas, subtitle=subtitle)
+    canvas = load_epic_background()
 
     for box in (BOX_CAM1, BOX_CAM2, BOX_CAM3):
-        canvas = draw_luxury_bezel(canvas, box, radius=18)
+        canvas = draw_luxury_bezel(canvas, box, radius=16)
 
     alpha = canvas.split()[3]
     alpha_np = np.array(alpha)
 
     cut_mask_total = Image.new('L', (W, H), 0)
-    cam_hole = rounded_mask((CAM_W, CAM_H), 18)
+    cam_hole = rounded_mask((CAM_W, CAM_H), 16)
     for box in (BOX_CAM1, BOX_CAM2, BOX_CAM3):
         cut_mask_total.paste(cam_hole, (box[0], box[1]))
 
