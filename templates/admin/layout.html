@@ -134,6 +134,11 @@
         </a>
       </li>
       <li>
+        <a href="{{ url_for('admin_studio') }}" class="{% if request.endpoint == 'admin_studio' %}active{% endif %}">
+          <i class="fa-solid fa-wand-magic-sparkles"></i> Yayın Çerçeve Stüdyosu
+        </a>
+      </li>
+      <li>
         <a href="{{ url_for('admin_banners') }}" class="{% if 'admin_banner' in request.endpoint %}active{% endif %}">
           <i class="fa-solid fa-rectangle-ad"></i> Reklam & Afişler
         </a>

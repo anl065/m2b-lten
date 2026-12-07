@@ -725,6 +725,47 @@ def admin_settings():
     settings = get_settings()
     return render_template('admin/settings.html', settings=settings)
 
+# --- Admin Broadcast Frame Studio ---
+
+@app.route('/admin/studio', methods=['GET', 'POST'])
+@login_required
+def admin_studio():
+    from studio_framer import build_framed_interview, build_transparent_obs_overlay
+    generated_image = '/static/images/roportaj_manset_framed.png'
+    obs_overlay = '/static/images/m2manset_obs_overlay_1920x1080.png'
+
+    if request.method == 'POST':
+        subtitle = request.form.get('subtitle', 'ÖZEL RÖPORTAJ  •  SEKTÖR ANALİZİ').strip()
+        site_domain = request.form.get('site_domain', 'M2MANŞET.NET').strip()
+        action = request.form.get('action', 'frame')
+
+        if action == 'obs_overlay':
+            out_name = f"obs_overlay_{int(datetime.now().timestamp())}.png"
+            out_path = os.path.join(app.config['UPLOAD_FOLDER'], out_name)
+            build_transparent_obs_overlay(out_path, subtitle=subtitle, site_domain=site_domain)
+            obs_overlay = f"/static/uploads/{out_name}"
+            flash('1920x1080 Şeffaf OBS Yayın Overlayi başarıyla oluşturuldu!', 'success')
+        else:
+            file = request.files.get('screenshot')
+            if file and allowed_file(file.filename):
+                src_name = secure_filename(f"studio_src_{int(datetime.now().timestamp())}_{file.filename}")
+                src_path = os.path.join(app.config['UPLOAD_FOLDER'], src_name)
+                file.save(src_path)
+
+                out_name = f"studio_framed_{int(datetime.now().timestamp())}.png"
+                out_path = os.path.join(app.config['UPLOAD_FOLDER'], out_name)
+                build_framed_interview(src_path, out_path, subtitle=subtitle, site_domain=site_domain)
+                generated_image = f"/static/uploads/{out_name}"
+                flash('Görsel 1920x1080 Premium M2Manşet Çerçevesine alındı!', 'success')
+            else:
+                flash('Lütfen geçerli bir PNG/JPG görsel yükleyin.', 'danger')
+
+    return render_template(
+        'admin/studio.html',
+        generated_image=generated_image,
+        obs_overlay=obs_overlay
+    )
+
 if __name__ == '__main__':
     init_db()
     print("M2Manşet sunucusu http://127.0.0.1:5000 adresinde başlatılıyor...")

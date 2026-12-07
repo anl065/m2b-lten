@@ -1,0 +1,83 @@
+{% extends "admin/layout.html" %}
+
+{% block title %}Yayın Çerçeve Stüdyosu - M2Manşet Admin{% endblock %}
+
+{% block admin_content %}
+<div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 25px; flex-wrap: wrap; gap: 15px;">
+  <div>
+    <h1 style="font-family: var(--font-heading); font-size: 24px; color: #fff; margin: 0;">
+      <i class="fa-solid fa-wand-magic-sparkles" style="color: #fbbf24;"></i> M2Manşet Yayın Çerçeve Stüdyosu
+    </h1>
+    <p style="color: var(--text-muted); font-size: 13px; margin: 4px 0 0 0;">
+      3 kameralı röportaj görüntülerinizi otomatik olarak 1920x1080 kurumsal M2Manşet stüdyo çerçevesine alın ve şeffaf OBS yayın overlayini indirin.
+    </p>
+  </div>
+</div>
+
+<div style="display: grid; grid-template-columns: 1.3fr 1fr; gap: 25px; margin-bottom: 30px;">
+  <!-- Preview Framed Image -->
+  <div class="card-box">
+    <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 15px;">
+      <h3 style="font-family: var(--font-heading); font-size: 17px; color: #fff; margin: 0;">
+        <i class="fa-solid fa-image" style="color: #fbbf24;"></i> Son Üretilen Röportaj Çerçevesi (1920x1080)
+      </h3>
+      <a href="{{ generated_image }}" download="m2manset_roportaj_1920x1080.png" class="btn-primary" style="font-size: 12px; padding: 6px 14px;">
+        <i class="fa-solid fa-download"></i> HD İndir (PNG)
+      </a>
+    </div>
+    <div style="border-radius: 10px; overflow: hidden; border: 1px solid rgba(251, 191, 36, 0.35); background: #000;">
+      <img src="{{ generated_image }}" alt="M2Manşet Framed Interview" style="width: 100%; height: auto; display: block;">
+    </div>
+  </div>
+
+  <!-- Upload & Generate Form -->
+  <div class="card-box">
+    <h3 style="font-family: var(--font-heading); font-size: 17px; color: #fff; margin-bottom: 16px;">
+      <i class="fa-solid fa-sliders" style="color: #ef4444;"></i> Yeni Röportaj Görseli Çerçevele
+    </h3>
+
+    <form method="POST" enctype="multipart/form-data">
+      <input type="hidden" name="action" value="frame">
+      <div class="form-group">
+        <label class="form-label">3 Kameralı Röportaj Ekran Görüntüsü *</label>
+        <input type="file" name="screenshot" class="form-control" accept="image/*" required>
+        <small style="color: var(--text-muted); font-size: 11px;">Üstte 2, altta 1 kamera bulunan Discord/OBS görüntüsünü otomatik algılar ve temizler.</small>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Üst Başlık Alt Metni</label>
+        <input type="text" name="subtitle" class="form-control" value="ÖZEL RÖPORTAJ  •  SEKTÖR ANALİZİ">
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Sağ Üst Alan Adı Rozeti</label>
+        <input type="text" name="site_domain" class="form-control" value="M2MANŞET.NET">
+      </div>
+
+      <button type="submit" class="btn-primary" style="width: 100%; justify-content: center; padding: 12px;">
+        <i class="fa-solid fa-wand-magic-sparkles"></i> 1920x1080 Premium Çerçeve Oluştur
+      </button>
+    </form>
+
+    <hr style="border: 0; border-top: 1px solid rgba(255,255,255,0.08); margin: 22px 0;">
+
+    <h4 style="font-family: var(--font-heading); font-size: 15px; color: #fbbf24; margin-bottom: 10px;">
+      <i class="fa-solid fa-layer-group"></i> Canlı Yayın / Kurgu İçin Şeffaf OBS Overlay
+    </h4>
+    <p style="color: var(--text-muted); font-size: 12px; margin-bottom: 14px;">
+      Videolarınızı kurgularken veya OBS'te canlı yayın açarken 3 kamera penceresinin üzerine doğrudan koyabileceğiniz şeffaf 1920x1080 PNG şablon:
+    </p>
+    <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+      <a href="{{ obs_overlay }}" download="m2manset_obs_overlay_1920x1080.png" class="btn-gold" style="flex: 1; justify-content: center; font-size: 13px;">
+        <i class="fa-solid fa-download"></i> Şeffaf OBS Overlay İndir
+      </a>
+    </div>
+    <div style="margin-top: 12px; background: #080a0f; padding: 10px 12px; border-radius: 6px; font-size: 11px; color: #94a3b8; border: 1px solid rgba(255,255,255,0.06);">
+      <strong style="color: #cbd5e1;">OBS Kamera Koordinatları (1920x1080):</strong><br>
+      &bull; Sol Üst Kamera: X: 166, Y: 136 (772 x 434 px)<br>
+      &bull; Sağ Üst Kamera: X: 982, Y: 136 (772 x 434 px)<br>
+      &bull; Alt Merkez Kamera: X: 574, Y: 600 (772 x 434 px)
+    </div>
+  </div>
+</div>
+{% endblock %}
